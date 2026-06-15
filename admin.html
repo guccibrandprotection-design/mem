@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suter-Stock - Admin Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        title: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#b8926a',
+                            lightGold: '#e5dcd3',
+                            lightBg: '#f4ece1', // Warm beige matching screenshot
+                            panelBg: '#faf8f5', // Cards background
+                            darkText: '#1c1c1c',
+                            mutedText: '#6e6e6e',
+                            border: '#d8ccb9', // Warm gold/grey border
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-brand-lightBg text-brand-darkText font-sans min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- Header -->
+    <header class="border-b border-brand-border py-5 px-6 md:px-12 bg-[#faf8f5] flex justify-between items-center">
+        <a href="index.html" class="font-title tracking-[0.25em] text-xl font-bold text-brand-darkText hover:text-brand-gold transition flex items-center gap-1.5">
+            SUTER<span class="text-brand-gold font-light">STOCK</span>
+        </a>
+        <div class="flex items-center gap-4">
+            <span class="text-[10px] tracking-widest uppercase font-bold text-brand-gold">Dashboard Admin</span>
+            <button id="logout-btn" onclick="logoutAdmin()" class="hidden text-xs text-red-600 hover:text-red-500 hover:underline transition">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-10 md:py-16 flex-grow w-full flex items-center justify-center">
+        
+        <!-- LOGIN SCREEN -->
+        <div id="login-container" class="w-full max-w-md bg-brand-panelBg border border-brand-border rounded-3xl p-8 shadow-lg space-y-6">
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 bg-[#f5ebd8] text-brand-gold rounded-full flex items-center justify-center mx-auto mb-4 border border-brand-border">
+                    <i class="fa-solid fa-lock text-xl"></i>
+                </div>
+                <h2 class="text-lg font-title tracking-wider text-brand-darkText">Admin Login</h2>
+                <p class="text-xs text-brand-mutedText">Nhập tài khoản để quản lý và đăng bán tài nguyên.</p>
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[9px] font-bold text-brand-mutedText uppercase tracking-widest mb-1.5">Tài khoản</label>
+                    <input type="text" id="admin-user" required class="w-full px-4 py-2.5 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition">
+                </div>
+                <div>
+                    <label class="block text-[9px] font-bold text-brand-mutedText uppercase tracking-widest mb-1.5">Mật khẩu</label>
+                    <input type="password" id="admin-pass" required class="w-full px-4 py-2.5 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-[#c5a17a] to-[#8d6741] hover:from-[#d6b490] hover:to-[#a07952] text-white font-semibold text-xs tracking-widest uppercase py-3.5 px-6 rounded-xl transition duration-300 shadow-md flex items-center justify-center gap-2">
+                    Đăng nhập <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- UPLOAD DASHBOARD -->
+        <div id="dashboard-container" class="w-full hidden space-y-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-brand-border pb-6 gap-4">
+                <div>
+                    <h2 class="text-xl font-title tracking-wider text-brand-darkText">Đăng bán tác phẩm nghệ thuật</h2>
+                    <p class="text-xs text-brand-mutedText mt-1">Trang quản trị độc quyền cho Admin (@vinh2000).</p>
+                </div>
+                <a href="index.html" class="text-xs font-semibold text-brand-gold hover:underline flex items-center gap-1.5 self-start md:self-auto">
+                    <i class="fa-solid fa-arrow-left"></i> Xem thư viện công khai
+                </a>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-6 items-start w-full">
+                <!-- Left Column -->
+                <div class="w-full lg:w-2/3 space-y-6">
+                    <!-- Card 1: Up ảnh -->
+                    <div class="bg-brand-panelBg border border-brand-border rounded-2xl p-6 shadow-sm space-y-6">
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-gold uppercase tracking-widest mb-2 font-title">HÌNH ẢNH</label>
+                            <div class="flex items-center gap-3 border border-brand-border bg-white rounded-xl p-3">
+                                <button type="button" onclick="document.getElementById('pub-image-file').click()" class="bg-[#faf8f5] border border-brand-border text-brand-darkText font-medium text-xs py-1.5 px-3 rounded hover:bg-white transition shrink-0 shadow-sm">Chọn tệp</button>
+                                <span id="pub-image-name" class="text-xs text-brand-mutedText truncate">Không có tệp nào được chọn</span>
+                                <input type="file" id="pub-image-file" class="hidden" accept=".png,.jpg,.jpeg,.webp">
+                            </div>
+                            <p class="text-[10px] text-brand-mutedText mt-1.5 leading-relaxed">JPEG, PNG hoặc WebP - tối đa 12 MB. Ảnh sẽ được tạo vân tay số, đóng dấu mờ và gắn metadata bản quyền của bạn.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-gold uppercase tracking-widest mb-2 font-title">ẢNH PHỤ (nhiều góc chụp - tuỳ chọn)</label>
+                            <div class="flex items-center gap-3 border border-brand-border bg-white rounded-xl p-3">
+                                <button type="button" onclick="document.getElementById('pub-sub-images').click()" class="bg-[#faf8f5] border border-brand-border text-brand-darkText font-medium text-xs py-1.5 px-3 rounded hover:bg-white transition shrink-0 shadow-sm">Chọn tệp</button>
+                                <span id="pub-sub-images-name" class="text-xs text-brand-mutedText truncate">Không có tệp nào được chọn</span>
+                                <input type="file" id="pub-sub-images" class="hidden" multiple accept=".png,.jpg,.jpeg,.webp">
+                            </div>
+                            <p class="text-[10px] text-brand-mutedText mt-1.5 leading-relaxed">Hiện thành dải ảnh dưới ảnh chính trên trang tác phẩm. Mỗi ảnh đều được đóng dấu & gắn metadata bản quyền.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Tiêu đề, mô tả, từ khóa -->
+                    <div class="bg-brand-panelBg border border-brand-border rounded-2xl p-6 shadow-sm space-y-6">
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-gold uppercase tracking-widest mb-2 font-title font-sans">TIÊU ĐỀ</label>
+                            <input type="text" id="pub-title" placeholder="Tên tác phẩm của bạn" class="w-full px-4 py-3 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-gold uppercase tracking-widest mb-2 font-title font-sans">MÔ TẢ (hỗ trợ Markdown)</label>
+                            <textarea id="pub-description" rows="5" placeholder="Mô tả chi tiết tác phẩm..." class="w-full px-4 py-3 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition resize-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-gold uppercase tracking-widest mb-2 font-title font-sans">TỪ KHÓA BẢN QUYỀN THÊM (phân tách bằng dấu phẩy)</label>
+                            <input type="text" id="pub-keywords" placeholder="tên thương hiệu, chiến dịch, không sao chép" class="w-full px-4 py-3 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition">
+                            <p class="text-[10px] text-brand-mutedText mt-1.5 font-sans">Thêm vào bộ từ khoá bản quyền tự sinh được nhúng trong tệp.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="w-full lg:w-1/3 space-y-6">
+                    <!-- Card 1: Bản quyền -->
+                    <div class="bg-brand-panelBg border border-brand-border rounded-2xl p-6 shadow-sm space-y-5">
+                        <h4 class="text-sm font-title tracking-wider text-brand-darkText border-b border-brand-border pb-2.5">Bản quyền</h4>
+                        
+                        <div>
+                            <label class="block text-[9px] font-bold text-brand-mutedText uppercase tracking-widest mb-1.5">CHỦ SỞ HỮU</label>
+                            <input type="text" id="copyright-owner" value="Mai Nguyen" class="w-full px-3 py-2 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[9px] font-bold text-brand-mutedText uppercase tracking-widest mb-1.5">NĂM</label>
+                                <input type="text" id="copyright-year" value="2026" class="w-full px-3 py-2 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition">
+                            </div>
+                            <div>
+                                <label class="block text-[9px] font-bold text-brand-mutedText uppercase tracking-widest mb-1.5">GIẤY PHÉP</label>
+                                <select id="copyright-license" class="w-full px-3 py-2 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition">
+                                    <option value="All Rights Reserved">All Rights Reserved</option>
+                                    <option value="Creative Commons BY-NC">CC BY-NC</option>
+                                    <option value="Creative Commons BY-ND">CC BY-ND</option>
+                                    <option value="Creative Commons BY-SA">CC BY-SA</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[9px] font-bold text-brand-mutedText uppercase tracking-widest mb-1.5">DÒNG GHI CÔNG</label>
+                            <input type="text" id="copyright-attribution" value="Ảnh: Tên của bạn" class="w-full px-3 py-2 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-[9px] font-bold text-brand-mutedText uppercase tracking-widest mb-1.5">ĐIỀU KHOẢN SỬ DỤNG</label>
+                            <input type="text" id="copyright-terms" value="Không sử dụng nếu chưa có giấy phép" class="w-full px-3 py-2 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition">
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Xuất bản -->
+                    <div class="bg-brand-panelBg border border-brand-border rounded-2xl p-6 shadow-sm space-y-5">
+                        <h4 class="text-sm font-title tracking-wider text-brand-darkText border-b border-brand-border pb-2.5">Xuất bản</h4>
+
+                        <div>
+                            <label class="block text-[9px] font-bold text-brand-mutedText uppercase tracking-widest mb-1.5">GIÁ BÁN (USD)</label>
+                            <input type="number" id="pub-price" step="0.01" value="19.99" class="w-full px-3 py-2 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-[9px] font-bold text-brand-mutedText uppercase tracking-widest mb-1.5">TRẠNG THÁI</label>
+                            <select id="publish-status" class="w-full px-3 py-2 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition">
+                                    <option value="published">Đã xuất bản</option>
+                                    <option value="draft">Bản nháp</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[9px] font-bold text-brand-mutedText uppercase tracking-widest mb-1.5">NGÀY & GIỜ ĐĂNG (có thể sửa)</label>
+                            <input type="datetime-local" id="publish-date" class="w-full px-3 py-2 rounded border border-brand-border bg-white focus:outline-none focus:ring-1 focus:ring-brand-gold text-xs transition">
+                            <p class="text-[10px] text-brand-mutedText mt-1.5 font-sans">Chỉ là ngày hiển thị — dấu thời gian bằng chứng vẫn giữ cố định.</p>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="publish-watermark" checked class="w-4 h-4 accent-brand-gold rounded border-brand-border focus:ring-brand-gold">
+                            <label for="publish-watermark" class="text-xs text-brand-darkText font-medium select-none">Đóng dấu mờ hiển thị</label>
+                        </div>
+
+                        <button id="submit-publish-btn" onclick="publishAsset()" class="w-full bg-gradient-to-r from-[#c5a17a] to-[#8d6741] hover:from-[#d6b490] hover:to-[#a07952] text-white font-semibold text-xs tracking-widest uppercase py-4 px-6 rounded-xl transition duration-300 shadow-md flex items-center justify-center gap-2">
+                            Đăng ký & gắn dấu <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artwork Management Section -->
+            <div class="bg-brand-panelBg border border-brand-border rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+                <h3 class="text-sm font-title tracking-wider text-brand-darkText border-b border-brand-border pb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-brand-gold"></i> Danh sách Quản lý Tác phẩm
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-brand-border text-brand-mutedText uppercase tracking-widest text-[9px]">
+                                <th class="py-3 px-2">Ảnh</th>
+                                <th class="py-3 px-2 font-sans">Tiêu đề</th>
+                                <th class="py-3 px-2">Giá</th>
+                                <th class="py-3 px-2 font-sans">Trạng thái</th>
+                                <th class="py-3 px-2 text-right font-sans">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-assets-list">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-darkText text-white py-8 px-6 text-center text-xs border-t border-brand-border">
+        <p class="text-brand-mutedText">© 2026 Suter-Stock. Panel Admin Desk.</p>
+    </footer>
+
+    <!-- PUBLISH SUCCESS MODAL -->
+    <div id="publish-success-modal" class="fixed inset-0 z-50 bg-brand-darkText/60 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white border border-brand-border rounded-3xl w-full max-w-md p-6 md:p-8 relative shadow-2xl my-8 text-center">
+            <button onclick="closePublishSuccessModal()" class="absolute top-6 right-6 text-brand-mutedText hover:text-brand-darkText bg-brand-lightBg p-2 rounded-full transition focus:outline-none">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            
+            <div class="w-16 h-16 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-100">
+                <i class="fa-solid fa-circle-check text-2xl"></i>
+            </div>
+            
+            <h3 class="text-lg font-title tracking-wider text-brand-darkText mb-2">Artwork Published!</h3>
+            <p class="text-brand-mutedText text-xs mb-6 max-w-sm mx-auto leading-relaxed">Your artwork has been successfully published to the gallery. Copy the permanent link below to share with your customers.</p>
+            
+            <div class="space-y-4">
+                <div class="relative bg-brand-lightBg border border-brand-border rounded-xl p-3 text-left font-sans">
+                    <span class="block text-[8px] font-bold text-brand-mutedText uppercase tracking-widest mb-1.5">Permanent Shareable Link</span>
+                    <div class="flex gap-2 items-center">
+                        <input id="share-link-input" type="text" readonly class="bg-transparent text-[11px] font-mono text-brand-darkText focus:outline-none flex-grow select-all truncate" value="">
+                        <button onclick="copyShareLink()" id="copy-share-btn" class="bg-brand-darkText hover:bg-brand-gold text-white font-semibold text-[9px] px-3 py-1.5 rounded-lg border border-brand-border transition duration-300 uppercase tracking-wider shrink-0 shadow-sm">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="share-link-notice" class="text-[10px] text-[#8f7052] bg-[#fbf8f3] border border-[#f5ebd8] rounded-xl p-3 text-left leading-relaxed">
+                    <i class="fa-solid fa-circle-info mr-1"></i> <strong>Tip:</strong> This permanent link carries the artwork data directly. Send it to anyone so they can view and buy your art!
+                </div>
+                
+                <div class="flex gap-3 pt-2">
+                    <a id="view-product-btn" href="#" target="_blank" class="flex-1 bg-brand-lightBg hover:bg-[#eae6df] text-brand-darkText font-semibold text-xs py-3 px-4 rounded-xl transition duration-300 border border-brand-border text-center">
+                        <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> View Page
+                    </a>
+                    <button onclick="closePublishSuccessModal()" class="flex-grow bg-brand-darkText hover:bg-brand-gold text-white font-semibold text-xs py-3 px-4 rounded-xl transition duration-300 shadow-sm">
+                        Back to Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT SECTION -->
+    <script>
+        // Admin credentials
+        const ADMIN_USER = "vinh2000";
+        const ADMIN_PASS = "vinhbel200";
+
+        // Uploader state variables
+        let detectedType = 'photo'; 
+        let uploadedBase64Data = '';
+        let uploadedSubImagesBase64 = [];
+
+        // Check login state
+        function checkSession() {
+            if (sessionStorage.getItem('admin_authenticated') === 'true') {
+                document.getElementById('login-container').classList.add('hidden');
+                document.getElementById('dashboard-container').classList.remove('hidden');
+                document.getElementById('logout-btn').classList.remove('hidden');
+                renderAdminAssets();
+            } else {
+                document.getElementById('login-container').classList.remove('hidden');
+                document.getElementById('dashboard-container').classList.add('hidden');
+                document.getElementById('logout-btn').classList.add('hidden');
+            }
+        }
+
+        // Login handler
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('admin-user').value.trim();
+            const pass = document.getElementById('admin-pass').value;
+
+            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                sessionStorage.setItem('admin_authenticated', 'true');
+                checkSession();
+            } else {
+                alert("Tài khoản hoặc mật khẩu không chính xác!");
+            }
+        }
+
+        // Logout handler
+        function logoutAdmin() {
+            sessionStorage.removeItem('admin_authenticated');
+            checkSession();
+        }
+
+        // File Uploader state setup
+        window.addEventListener('DOMContentLoaded', () => {
+            checkSession();
+
+            const mainUploader = document.getElementById('pub-image-file');
+            const mainUploaderName = document.getElementById('pub-image-name');
+            if (mainUploader) {
+                mainUploader.addEventListener('change', (e) => {
+                    if (e.target.files.length > 0) {
+                        const file = e.target.files[0];
+                        mainUploaderName.textContent = file.name;
+                        
+                        const reader = new FileReader();
+                        reader.onload = function(evt) {
+                            uploadedBase64Data = evt.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                        detectedType = 'photo';
+                    }
+                });
+            }
+
+            const subUploader = document.getElementById('pub-sub-images');
+            const subUploaderName = document.getElementById('pub-sub-images-name');
+            if (subUploader) {
+                subUploader.addEventListener('change', (e) => {
+                    uploadedSubImagesBase64 = [];
+                    if (e.target.files.length > 0) {
+                        const files = Array.from(e.target.files);
+                        subUploaderName.textContent = files.map(f => f.name).join(', ');
+
+                        files.forEach(file => {
+                            const reader = new FileReader();
+                            reader.onload = function(evt) {
+                                uploadedSubImagesBase64.push(evt.target.result);
+                            };
+                            reader.readAsDataURL(file);
+                        });
+                    }
+                });
+            }
+        });
+
+        // Hash fingerprint
+        function generateFingerprint(base64Str) {
+            let hash = 0;
+            if (!base64Str || base64Str.length === 0) return `STK-HASH-${Math.floor(100000 + Math.random() * 900000)}`;
+            for (let i = 0; i < base64Str.length; i++) {
+                const char = base64Str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash |= 0; 
+            }
+            const positiveHash = Math.abs(hash).toString(16).toUpperCase();
+            const timePart = Date.now().toString(16).toUpperCase();
+            return `STK-HASH-${positiveHash}-${timePart}`;
+        }
+
+        function resizeImage(base64Str, maxDim = 1000) {
+            return new Promise((resolve) => {
+                if (!base64Str || !base64Str.startsWith('data:image')) {
+                    resolve(base64Str);
+                    return;
+                }
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    let width = img.naturalWidth || img.width;
+                    let height = img.naturalHeight || img.height;
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL('image/jpeg', 0.75));
+                };
+                img.onerror = function() {
+                    resolve(base64Str);
+                };
+                img.src = base64Str;
+            });
+        }
+
+        // Draw Watermark
+        function watermarkImage(base64Str, watermarkText) {
+            return new Promise((resolve) => {
+                if (!base64Str || !base64Str.startsWith('data:image')) {
+                    resolve(base64Str);
+                    return;
+                }
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    
+                    // Downscale if too large to prevent QuotaExceededError in localStorage
+                    let width = img.naturalWidth || img.width;
+                    let height = img.naturalHeight || img.height;
+                    const maxDim = 1000;
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    ctx.save();
+                    const angle = -35 * Math.PI / 180;
+                    ctx.rotate(angle);
+                    
+                    const fontSize = Math.max(12, Math.round(canvas.width / 18));
+                    ctx.font = `bold ${fontSize}px "Montserrat", sans-serif`;
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.15)';
+                    ctx.shadowBlur = 4;
+                    ctx.textAlign = 'center';
+                    
+                    const text = watermarkText || 'SUTERSTOCK';
+                    const stepX = Math.max(150, canvas.width / 2);
+                    const stepY = Math.max(150, canvas.height / 2);
+                    
+                    for (let x = -canvas.width; x < canvas.width * 2; x += stepX) {
+                        for (let y = -canvas.height; y < canvas.height * 2; y += stepY) {
+                            ctx.fillText(text, x, y);
+                        }
+                    }
+                    
+                    ctx.restore();
+                    resolve(canvas.toDataURL('image/jpeg', 0.75));
+                };
+                img.onerror = function() {
+                    resolve(base64Str);
+                };
+                img.src = base64Str;
+            });
+        }
+
+        // Publish Action
+        async function publishAsset() {
+            const title = document.getElementById('pub-title').value.trim();
+            const description = document.getElementById('pub-description').value.trim();
+            const keywords = document.getElementById('pub-keywords').value.trim();
+            const owner = document.getElementById('copyright-owner').value.trim();
+            const year = document.getElementById('copyright-year').value.trim();
+            const license = document.getElementById('copyright-license').value;
+            const attribution = document.getElementById('copyright-attribution').value.trim();
+            const terms = document.getElementById('copyright-terms').value.trim();
+            const publishDate = document.getElementById('publish-date').value;
+            const applyWatermark = document.getElementById('publish-watermark').checked;
+            const price = parseFloat(document.getElementById('pub-price').value) || 19.99;
+
+            if(!title) {
+                alert('Vui lòng nhập tiêu đề tác phẩm!');
+                return;
+            }
+            if(!uploadedBase64Data) {
+                alert('Vui lòng chọn ảnh chính!');
+                return;
+            }
+
+            const btn = document.getElementById('submit-publish-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch animate-spin"></i> Đang xử lý & đóng dấu...`;
+            btn.disabled = true;
+
+            const watermarkText = owner ? `© ${owner} - SUTERSTOCK` : 'SUTERSTOCK';
+            
+            // Compress and resize image files to prevent localStorage size overflows
+            const resizedMain = await resizeImage(uploadedBase64Data, 1000);
+            const resizedSubList = [];
+            for (let i = 0; i < uploadedSubImagesBase64.length; i++) {
+                const resizedSub = await resizeImage(uploadedSubImagesBase64[i], 1000);
+                resizedSubList.push(resizedSub);
+            }
+            
+            let mainWatermarked = resizedMain;
+            let subWatermarkedList = [...resizedSubList];
+
+            if (applyWatermark) {
+                mainWatermarked = await watermarkImage(resizedMain, watermarkText);
+                for (let i = 0; i < resizedSubList.length; i++) {
+                    subWatermarkedList[i] = await watermarkImage(resizedSubList[i], watermarkText);
+                }
+            }
+
+            const fingerprint = generateFingerprint(uploadedBase64Data);
+
+            let newAsset = {
+                id: `user-pub-${Date.now()}`,
+                type: 'photo',
+                title: title,
+                description: description || title, 
+                price: price,
+                seller: 'admin',
+                salesCount: 0,
+                created_at: Date.now(),
+                isHot: false,
+                fingerprint: fingerprint,
+                originalMediaUrl: resizedMain, 
+                originalSubImages: resizedSubList, 
+                subImages: subWatermarkedList,
+                thumbnail: mainWatermarked,
+                status: document.getElementById('publish-status').value,
+                copyright: {
+                    owner,
+                    year,
+                    license,
+                    attribution,
+                    terms,
+                    publishDate,
+                    watermark: applyWatermark,
+                    keywords
+                }
+            };
+
+            // Save to shared localStorage
+            let localDb = {};
+            try {
+                const stored = localStorage.getItem('suter_local_assets');
+                if(stored) localDb = JSON.parse(stored);
+            } catch(e) {}
+            localDb[newAsset.id] = newAsset;
+            try {
+                localStorage.setItem('suter_local_assets', JSON.stringify(localDb));
+            } catch(e) {
+                console.warn("Local storage quota exceeded, but will save to server database", e);
+            }
+
+            // Save to backend database server (server will convert base64 to real files)
+            let serverThumbnail = newAsset.thumbnail;
+            try {
+                const res = await fetch('/api/assets', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'save', asset: newAsset })
+                });
+                if (!res.ok) {
+                    throw new Error("HTTP " + res.status);
+                }
+                // Get the real server-side thumbnail URL (e.g. /uploads/xxx.jpg)
+                const serverResponse = await res.json();
+                if (serverResponse.thumbnail && !serverResponse.thumbnail.startsWith('data:')) {
+                    serverThumbnail = serverResponse.thumbnail;
+                    // Update local asset thumbnail to real URL for display
+                    newAsset.thumbnail = serverThumbnail;
+                    // Also update localStorage
+                    try {
+                        const stored = localStorage.getItem('suter_local_assets');
+                        let localDb2 = stored ? JSON.parse(stored) : {};
+                        if (localDb2[newAsset.id]) {
+                            localDb2[newAsset.id].thumbnail = serverThumbnail;
+                            localStorage.setItem('suter_local_assets', JSON.stringify(localDb2));
+                        }
+                    } catch(e2) {}
+                }
+                console.log("Saved to server:", serverResponse);
+            } catch(e) {
+                console.error("Failed to save to server database:", e);
+                alert("Chú ý: Không thể lưu tác phẩm lên máy chủ (lỗi kết nối). Tác phẩm chỉ được lưu tạm thời trên trình duyệt này.");
+            }
+
+            // Generate permanent query link using real server URL
+            const baseUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+            
+            let shareThumbnail = serverThumbnail;
+            if (shareThumbnail && shareThumbnail.startsWith('data:')) {
+                shareThumbnail = "https://images.unsplash.com/photo-1500627869374-13cd993b1115?auto=format&fit=crop&q=80&w=400";
+            }
+
+            const copyrightData = newAsset.copyright || {};
+            const detailUrl = `${baseUrl}detail.html?id=${newAsset.id}` +
+                `&title=${encodeURIComponent(newAsset.title)}` +
+                `&price=${newAsset.price}` +
+                `&seller=admin` +
+                `&thumbnail=${encodeURIComponent(shareThumbnail)}` +
+                `&type=photo` +
+                `&owner=${encodeURIComponent(copyrightData.owner || '')}` +
+                `&year=${encodeURIComponent(copyrightData.year || '')}` +
+                `&license=${encodeURIComponent(copyrightData.license || '')}` +
+                `&attribution=${encodeURIComponent(copyrightData.attribution || '')}` +
+                `&terms=${encodeURIComponent(copyrightData.terms || '')}` +
+                `&keywords=${encodeURIComponent(copyrightData.keywords || '')}` +
+                `&publishDate=${encodeURIComponent(copyrightData.publishDate || '')}`;
+
+            // Reset Form fields
+            document.getElementById('pub-title').value = '';
+            document.getElementById('pub-description').value = '';
+            document.getElementById('pub-keywords').value = '';
+            document.getElementById('pub-price').value = '19.99';
+            document.getElementById('pub-image-file').value = '';
+            document.getElementById('pub-sub-images').value = '';
+            document.getElementById('pub-image-name').textContent = "Không có tệp nào được chọn";
+            document.getElementById('pub-sub-images-name').textContent = "Không có tệp nào được chọn";
+            
+            uploadedBase64Data = '';
+            uploadedSubImagesBase64 = [];
+            
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+
+            renderAdminAssets();
+            showPublishSuccessModal(detailUrl);
+        }
+
+        // Modal triggers
+        function showPublishSuccessModal(link) {
+            document.getElementById('share-link-input').value = link;
+            document.getElementById('view-product-btn').href = link;
+            
+            const modal = document.getElementById('publish-success-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePublishSuccessModal() {
+            const modal = document.getElementById('publish-success-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyShareLink() {
+            const copyText = document.getElementById('share-link-input');
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value).then(() => {
+                const btn = document.getElementById('copy-share-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> Copied`;
+                btn.className = "bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[9px] px-3 py-1.5 rounded-lg border border-emerald-500 transition duration-300 uppercase tracking-wider shrink-0 shadow-sm";
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.className = "bg-brand-darkText hover:bg-brand-gold text-white font-semibold text-[9px] px-3 py-1.5 rounded-lg border border-brand-border transition duration-300 uppercase tracking-wider shrink-0 shadow-sm";
+                }, 2000);
+            });
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+
+        // Render Admin Assets list
+        async function renderAdminAssets() {
+            const listContainer = document.getElementById('admin-assets-list');
+            if (!listContainer) return;
+            listContainer.innerHTML = '';
+
+            let localDb = {};
+            try {
+                const stored = localStorage.getItem('suter_local_assets');
+                if(stored) localDb = JSON.parse(stored);
+            } catch(e) {}
+
+            // Try to load/sync from server database
+            try {
+                const res = await fetch('/api/assets');
+                if (res.ok) {
+                    const serverDb = await res.json();
+                    Object.assign(localDb, serverDb);
+                }
+            } catch(e) {
+                console.warn("Could not sync with server db:", e);
+            }
+
+            const assets = Object.values(localDb).sort((a, b) => b.created_at - a.created_at);
+
+            if (assets.length === 0) {
+                listContainer.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-8 text-center text-brand-mutedText font-light">Chưa có tác phẩm nào được đăng bán.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            assets.forEach(asset => {
+                const isPublished = asset.status !== 'draft';
+                const row = document.createElement('tr');
+                row.className = "border-b border-brand-border hover:bg-white/40 transition";
+                row.innerHTML = `
+                    <td class="py-3 px-2">
+                        <img src="${asset.thumbnail}" class="w-12 h-12 object-cover rounded border border-brand-border">
+                    </td>
+                    <td class="py-3 px-2 font-medium">
+                        <div class="font-semibold text-brand-darkText line-clamp-1">${escapeHTML(asset.title)}</div>
+                        <div class="text-[10px] text-brand-mutedText font-mono">${asset.id}</div>
+                    </td>
+                    <td class="py-3 px-2 font-semibold text-brand-gold">$${asset.price.toFixed(2)}</td>
+                    <td class="py-3 px-2">
+                        <div class="flex items-center gap-2">
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" ${isPublished ? 'checked' : ''} onchange="toggleAssetStatus('${asset.id}')" class="sr-only peer">
+                                <div class="w-8 h-4 bg-gray-300 rounded-full peer peer-focus:ring-1 peer-focus:ring-brand-gold peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                            <span class="text-[10px] font-bold ${isPublished ? 'text-emerald-600' : 'text-amber-600'} uppercase tracking-wider">
+                                ${isPublished ? 'Đã xuất bản' : 'Bản nháp'}
+                            </span>
+                        </div>
+                    </td>
+                    <td class="py-3 px-2 text-right">
+                        <button onclick="deleteAsset('${asset.id}')" class="text-red-600 hover:text-red-500 hover:underline flex items-center justify-end gap-1.5 ml-auto">
+                            <i class="fa-solid fa-trash text-[10px]"></i> Xóa
+                        </button>
+                    </td>
+                `;
+                listContainer.appendChild(row);
+            });
+        }
+
+        async function toggleAssetStatus(id) {
+            let localDb = {};
+            try {
+                const stored = localStorage.getItem('suter_local_assets');
+                if(stored) localDb = JSON.parse(stored);
+            } catch(e) {}
+
+            let targetAsset = localDb[id];
+            try {
+                const res = await fetch('/api/assets');
+                if (res.ok) {
+                    const serverDb = await res.json();
+                    if (serverDb[id]) {
+                        targetAsset = serverDb[id];
+                    }
+                }
+            } catch(e) {}
+
+            if (targetAsset) {
+                targetAsset.status = (targetAsset.status === 'published') ? 'draft' : 'published';
+                
+                localDb[id] = targetAsset;
+                try {
+                    localStorage.setItem('suter_local_assets', JSON.stringify(localDb));
+                } catch(e) {}
+
+                try {
+                    await fetch('/api/assets', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'save', asset: targetAsset })
+                    });
+                } catch(e) {
+                    console.error("Failed to toggle status on server:", e);
+                }
+
+                renderAdminAssets();
+            }
+        }
+
+        async function deleteAsset(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa tác phẩm này không?')) {
+                let localDb = {};
+                try {
+                    const stored = localStorage.getItem('suter_local_assets');
+                    if(stored) localDb = JSON.parse(stored);
+                } catch(e) {}
+
+                if (localDb[id]) {
+                    delete localDb[id];
+                    try {
+                        localStorage.setItem('suter_local_assets', JSON.stringify(localDb));
+                    } catch(e) {}
+                }
+
+                try {
+                    await fetch('/api/assets', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'delete', id: id })
+                    });
+                } catch(e) {
+                    console.error("Failed to delete asset from server:", e);
+                }
+
+                renderAdminAssets();
+            }
+        }
+    </script>
+</body>
+</html>

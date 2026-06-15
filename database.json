@@ -1,0 +1,38 @@
+{
+  "user-pub-test1": {
+    "id": "user-pub-test1",
+    "type": "photo",
+    "title": "Test Sunset Product",
+    "description": "Beautiful sunset",
+    "price": 25.0,
+    "seller": "admin",
+    "thumbnail": "https://images.unsplash.com/photo-1500627869374-13cd993b1115?auto=format&fit=crop&q=80&w=400",
+    "created_at": 1718000000000,
+    "status": "published",
+    "copyright": {
+      "owner": "Test Owner",
+      "year": "2026",
+      "license": "CC BY-NC",
+      "attribution": "Photo by Test Owner",
+      "terms": "Do not copy",
+      "keywords": "sunset, test"
+    }
+  },
+  "mobile-test-1234": {
+    "id": "mobile-test-1234",
+    "type": "photo",
+    "title": "Mobile Test Image",
+    "description": "Test upload from Python",
+    "price": 5.0,
+    "seller": "admin",
+    "thumbnail": "/uploads/mobile-test-1234-thumb.jpg",
+    "status": "published",
+    "created_at": 1718000001000,
+    "copyright": {
+      "owner": "Test",
+      "year": "2026",
+      "license": "CC BY"
+    },
+    "subImages": []
+  }
+}

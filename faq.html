@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Guidelines & FAQ - Suter-Stock</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        title: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#b8926a',
+                            lightBg: '#faf9f6',
+                            darkText: '#1c1c1c',
+                            mutedText: '#6e6e6e',
+                            border: '#eae6df',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-lightBg text-brand-darkText font-sans min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- Header -->
+    <header class="border-b border-brand-border py-6 px-6 md:px-12 bg-white flex justify-between items-center">
+        <a href="index.html" class="font-title tracking-[0.25em] text-xl font-bold text-brand-darkText hover:text-brand-gold transition flex items-center gap-1.5">
+            SUTER<span class="text-brand-gold font-light">STOCK</span>
+        </a>
+        <a href="index.html" class="text-xs tracking-widest uppercase hover:text-brand-gold transition flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> Back to Gallery
+        </a>
+    </header>
+
+    <!-- Main -->
+    <main class="max-w-4xl mx-auto px-6 py-12 md:py-20 flex-grow w-full">
+        <div class="text-center mb-12">
+            <span class="text-[9px] uppercase tracking-[0.20em] text-brand-gold font-bold bg-white border border-brand-border px-4 py-1.5 rounded-full mb-3 inline-block shadow-sm">Help Center</span>
+            <h1 class="text-3xl font-title tracking-wider text-brand-darkText">Seller Guidelines & FAQ</h1>
+            <p class="text-brand-mutedText text-xs mt-2 max-w-md mx-auto">Review our exhaustive guides regarding licensing terms, payout cycles, and original file security architectures.</p>
+        </div>
+
+        <!-- Long Professional Copywriting Details -->
+        <div class="prose prose-sm max-w-none text-brand-darkText space-y-8 text-justify font-light leading-relaxed mb-12">
+            <section class="space-y-3">
+                <h2 class="text-lg font-title tracking-wider text-brand-darkText border-b border-brand-border pb-2">Introduction & Platform Integrity</h2>
+                <p class="text-xs text-brand-mutedText">
+                    Suter-Stock operates as an exclusive, curated repository for fine-art photography prints and cinematic video B-Roll captures. In order to build trust between creators and buyers, we maintain strict guidelines governing image resolutions, ownership claims, and transaction payouts. By listing your work on Suter-Stock, you enter a prestigious collective committed to elite aesthetic execution and absolute intellectual property safety.
+                </p>
+            </section>
+        </div>
+
+        <div class="space-y-6">
+            <!-- FAQ 1 -->
+            <div class="bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm">
+                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 flex justify-between items-center text-left hover:bg-brand-lightBg/50 transition focus:outline-none">
+                    <span class="font-semibold text-brand-darkText text-sm font-title tracking-wide">1. What is the platform fee and licensing commission?</span>
+                    <i class="fa-solid fa-chevron-down text-brand-mutedText transition-transform duration-300 text-xs animate-pulse"></i>
+                </button>
+                <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 bg-brand-lightBg/20">
+                    <div class="p-6 text-brand-mutedText text-xs leading-relaxed space-y-3">
+                        <p>
+                            Suter-Stock is dedicated to maximizing returns for independent artists. We charge <strong>0% monthly maintenance fees</strong> to list your digital assets. 
+                        </p>
+                        <p>
+                            When a successful purchase is verified through our Telegram escrow desk, a minimal commission of 5% is processed to cover hosting charges and dynamic secure URL distribution. The remaining 95% is routed directly to your creator balance.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm">
+                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 flex justify-between items-center text-left hover:bg-brand-lightBg/50 transition focus:outline-none">
+                    <span class="font-semibold text-brand-darkText text-sm font-title tracking-wide">2. How are high-resolution file links protected from theft?</span>
+                    <i class="fa-solid fa-chevron-down text-brand-mutedText transition-transform duration-300 text-xs"></i>
+                </button>
+                <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 bg-brand-lightBg/20">
+                    <div class="p-6 text-brand-mutedText text-xs leading-relaxed space-y-3">
+                        <p>
+                            We employ multi-layered digital rights protection frameworks across our entire platform:
+                        </p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Transparent Overlay Shield:</strong> An invisible, high-z-index DOM element covers all preview assets, intercepting click-and-drag and save-as triggers.</li>
+                            <li><strong>Contextmenu Blocking:</strong> Native right-click menus are programmatically disabled on all image frames and video players.</li>
+                            <li><strong>Abstracted Token System:</strong> High-resolution source archives are hosted on isolated cloud instances and can only be accessed via temporary checkout tokens issued by our administrators after transaction verification.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm">
+                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 flex justify-between items-center text-left hover:bg-brand-lightBg/50 transition focus:outline-none">
+                    <span class="font-semibold text-brand-darkText text-sm font-title tracking-wide">3. What are the quality guidelines for publishing works?</span>
+                    <i class="fa-solid fa-chevron-down text-brand-mutedText transition-transform duration-300 text-xs"></i>
+                </button>
+                <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 bg-brand-lightBg/20">
+                    <div class="p-6 text-brand-mutedText text-xs leading-relaxed space-y-3">
+                        <p>
+                            Every work submitted to Suter-Stock goes through an automated metadata and composition inspection. To ensure your items pass audit:
+                        </p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Photos must be uploaded in raw formats or high-resolution JPEGs (minimum 300 DPI, width > 3000px).</li>
+                            <li>Videos must be shot in native 1080p FHD or 4K UHD at standard frame rates (24, 30, or 60 FPS) with stable camera motions.</li>
+                            <li>Watermarks, overlays, or heavy branding injected by the author are strictly prohibited on source files, as Suter-Stock dynamically manages previews.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm">
+                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 flex justify-between items-center text-left hover:bg-brand-lightBg/50 transition focus:outline-none">
+                    <span class="font-semibold text-brand-darkText text-sm font-title tracking-wide">4. When and how will I receive my payouts?</span>
+                    <i class="fa-solid fa-chevron-down text-brand-mutedText transition-transform duration-300 text-xs"></i>
+                </button>
+                <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 bg-brand-lightBg/20">
+                    <div class="p-6 text-brand-mutedText text-xs leading-relaxed space-y-3">
+                        <p>
+                            Payouts are handled with strict monthly frequency. On the <strong>5th of every month</strong>, all completed digital downloads ledger rows are audited.
+                        </p>
+                        <p>
+                            Verified balances are wired directly to your registered bank account details. Suter-Stock supports direct local bank transfers within Vietnam, as well as global PayPal payouts. You can trigger manual payout requests early once your studio balance exceeds $10 USD.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-darkText text-white py-12 px-6 text-center text-xs border-t border-brand-border mt-12">
+        <p class="text-brand-mutedText">© 2026 Suter-Stock. Creator Guidelines Bureau.</p>
+    </footer>
+
+    <script>
+        function toggleFaq(btn) {
+            const answer = btn.nextElementSibling;
+            const icon = btn.querySelector('.fa-chevron-down');
+            if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                answer.style.maxHeight = '0px';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+</html>

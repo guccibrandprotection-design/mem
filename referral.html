@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Referral & Affiliate Program - Suter-Stock</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        title: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#b8926a',
+                            lightBg: '#faf9f6',
+                            darkText: '#1c1c1c',
+                            mutedText: '#6e6e6e',
+                            border: '#eae6df',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-lightBg text-brand-darkText font-sans min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- Header -->
+    <header class="border-b border-brand-border py-6 px-6 md:px-12 bg-white flex justify-between items-center">
+        <a href="index.html" class="font-title tracking-[0.25em] text-xl font-bold text-brand-darkText hover:text-brand-gold transition flex items-center gap-1.5">
+            SUTER<span class="text-brand-gold font-light">STOCK</span>
+        </a>
+        <a href="index.html" class="text-xs tracking-widest uppercase hover:text-brand-gold transition flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> Back to Gallery
+        </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-6 py-12 md:py-20 flex-grow w-full">
+        <div class="text-center mb-12">
+            <span class="text-[9px] uppercase tracking-[0.20em] text-brand-gold font-bold bg-white border border-brand-border px-4 py-1.5 rounded-full mb-3 inline-block shadow-sm">Affiliate Network</span>
+            <h1 class="text-3xl font-title tracking-wider text-brand-darkText">Partner Referral Program</h1>
+            <p class="text-brand-mutedText text-xs mt-2 max-w-lg mx-auto">Learn how our industry-leading 10% lifetime commission structure drives shared prosperity across the global digital arts community.</p>
+        </div>
+
+        <!-- Referral Link Box -->
+        <div class="bg-white rounded-3xl p-8 border border-brand-border shadow-sm mb-12">
+            <h3 class="text-sm font-title tracking-wider mb-2 text-brand-darkText text-center">Your Unique Invite Token</h3>
+            <p class="text-brand-mutedText text-center text-xs mb-6">Distribute this URL to photographers, sound designers, and cinematic video producers.</p>
+            
+            <div class="bg-brand-lightBg rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between border border-brand-border gap-4 text-left max-w-2xl mx-auto">
+                <span class="text-brand-mutedText font-mono text-xs break-all select-all">https://suter-stock.com/ref?code=SUTER_PARTNER_99</span>
+                <button onclick="copyReferralLink()" class="w-full sm:w-auto bg-brand-darkText hover:bg-brand-gold text-white font-semibold text-xs tracking-widest uppercase py-3 px-6 rounded-xl transition shrink-0 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-copy"></i> Copy Link
+                </button>
+            </div>
+        </div>
+
+        <!-- Long Professional Copywriting Content -->
+        <div class="prose prose-sm max-w-none text-brand-darkText space-y-8 text-justify font-light leading-relaxed">
+            
+            <section class="space-y-3">
+                <h2 class="text-lg font-title tracking-wider text-brand-darkText border-b border-brand-border pb-2">1. Overview & Vision</h2>
+                <p class="text-xs text-brand-mutedText">
+                    Suter-Stock was founded upon the principle of cooperative creative commerce. We believe that talented digital asset creators deserve a platform that actively matches their artistic standards while protecting their ownership rights. To accelerate the growth of our visual catalog, the Suter-Stock Partner Network invites collectors, web developers, agencies, and artists alike to introduce new creators to our platform.
+                </p>
+                <p class="text-xs text-brand-mutedText">
+                    By participating in our Referral System, you are not merely sharing a link; you are fostering an elite digital gallery that values original, uncompressed, high-definition art prints and cinematic B-Roll footage. In return for your networking efforts, Suter-Stock routes a recurring percentage of platform transaction revenues directly to your account.
+                </p>
+            </section>
+
+            <section class="space-y-3">
+                <h2 class="text-lg font-title tracking-wider text-brand-darkText border-b border-brand-border pb-2">2. Commission Structure Details</h2>
+                <p class="text-xs text-brand-mutedText">
+                    Unlike standard affiliate schemes that only reward the initial sale, Suter-Stock provides a continuous payout mechanism:
+                </p>
+                <ul class="list-disc pl-5 text-xs text-brand-mutedText space-y-2">
+                    <li><strong>10% Lifetime Payout Rate:</strong> For every single purchase completed from the studio gallery of a creator you referred, 10% of the gross sale price is automatically computed as your referral bonus.</li>
+                    <li><strong>No Caps or Maximum Limits:</strong> Whether your referred seller processes $100 or $100,000 in monthly digital downloads, your 10% cut remains active without any expiration constraints.</li>
+                    <li><strong>Instant Accrual Ledger:</strong> As soon as the client finishes checking out and verifies their bank transfer via our Telegram secure desk, your credit balance updates in real-time.</li>
+                </ul>
+            </section>
+
+            <section class="space-y-3">
+                <h2 class="text-lg font-title tracking-wider text-brand-darkText border-b border-brand-border pb-2">3. Eligibility and Compliance</h2>
+                <p class="text-xs text-brand-mutedText">
+                    To maintain the prestige and visual standards of the Suter-Stock ecosystem, partners must adhere to the following community compliance rules:
+                </p>
+                <p class="text-xs text-brand-mutedText">
+                    Self-referrals are strictly monitored and prohibited. Setting up secondary accounts to bypass licensing fees will trigger permanent suspension of both profiles. Furthermore, spamming public forums or sending unsolicited messages containing your affiliate token is not tolerated. Suter-Stock encourages targeted, professional introductions to established digital artists, independent production studios, and licensing agencies.
+                </p>
+            </section>
+
+            <section class="space-y-3">
+                <h2 class="text-lg font-title tracking-wider text-brand-darkText border-b border-brand-border pb-2">4. Payment & Wire Protocols</h2>
+                <p class="text-xs text-brand-mutedText">
+                    Accumulated partner earnings are aggregated alongside standard shop revenues. On the <strong>5th of every month</strong>, our financial operations desk verifies all escrow items and issues direct bank transfers (wire transfers) to the details logged in your profile. Minimum checkout for manual partner payouts is established at a low threshold of $10 USD.
+                </p>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-darkText text-white py-12 px-6 text-center text-xs border-t border-brand-border mt-12">
+        <p class="text-brand-mutedText">© 2026 Suter-Stock. Partner Network Operations.</p>
+    </footer>
+
+    <script>
+        function copyReferralLink() {
+            navigator.clipboard.writeText('https://suter-stock.com/ref?code=SUTER_PARTNER_99');
+            alert('Referral partner URL copied to clipboard!');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suter-Stock - Fine Art Photo & Video Marketplace</title>
+    <meta name="description" content="A curated minimalist marketplace for high-end stock photographs and cinematic video resources. Fully protected assets.">
+    <!-- Google Fonts: Editorial Serif and Light Modern Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        title: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#b8926a',
+                            lightGold: '#e5dcd3',
+                            lightBg: '#f4ece1', // Warm beige matching screenshot
+                            panelBg: '#faf8f5', // Cards background
+                            darkText: '#1c1c1c',
+                            mutedText: '#6e6e6e',
+                            border: '#d8ccb9', // Warm gold/grey border
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Transparent Overlay Shield for Anti-theft */
+        .anti-theft-shield {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.001);
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: auto; /* Catch all clicks/drags */
+        }
+        
+        /* Disable selection globally */
+        img, video, .no-select {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Glassmorphism for light elegant panels */
+        .glass-light {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px rgba(184, 146, 106, 0.15) solid;
+        }
+
+        /* Custom scrollbar matching elegant design */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #faf9f6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e5dcd3;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b8926a;
+        }
+    </style>
+</head>
+<body class="bg-brand-lightBg text-brand-darkText font-sans min-h-screen selection:bg-brand-gold selection:text-white flex flex-col antialiased">
+
+    <!-- A. WELCOME BANNER (TOP NOTIFICATION BAR - Elegant gold design) -->
+    <div id="welcome-banner" class="w-full bg-[#f4ece3] border-b border-brand-border text-brand-darkText font-medium text-xs py-3.5 px-4 md:px-8 relative flex items-center justify-between z-50 transition-all duration-500 transform translate-y-0">
+        <div class="flex-1 text-center pr-8">
+            <span class="inline-block tracking-wide">
+                👋 Welcome to Suter-Stock Digital Art Gallery. Discover high-resolution individual prints.
+            </span>
+        </div>
+        <button id="close-banner-btn" class="text-brand-mutedText hover:text-brand-darkText transition focus:outline-none w-6 h-6 flex items-center justify-center rounded-full hover:bg-black/5">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- B. HEADER & NAVIGATION (Updated: Horizontal Inline Navigation replacing Hamburger) -->
+    <header class="sticky top-0 z-40 bg-brand-lightBg/95 border-b border-brand-border py-5 px-6 md:px-12 flex justify-between items-center transition-all duration-300">
+        <!-- Logo -->
+        <a href="#" onclick="showDefaultView(event)" class="font-title tracking-[0.25em] text-xl font-bold text-brand-darkText hover:text-brand-gold transition flex items-center gap-1.5 shrink-0">
+            SUTER<span class="text-brand-gold font-light">STOCK</span>
+        </a>
+
+        <!-- Inline Navigation & Icons -->
+        <div class="flex items-center gap-8">
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-[11px] font-semibold tracking-widest text-brand-darkText">
+                <a href="#" onclick="showDefaultView(event)" class="hover:text-brand-gold transition">HOME</a>
+                <a href="articles.html" class="hover:text-brand-gold transition">BLOG</a>
+                <a href="faq.html" class="hover:text-brand-gold transition">ABOUT</a>
+                <a href="admin.html" class="hover:text-brand-gold transition">ADMIN</a>
+            </nav>
+
+            <!-- Dynamic Cart Icon -->
+            <div class="relative group cursor-pointer flex items-center gap-2.5 bg-white border border-brand-border px-4 py-2 rounded-full hover:border-brand-gold transition" onclick="toggleCartModal()">
+                <i class="fa-solid fa-bag-shopping text-brand-gold text-base"></i>
+                <div class="text-[11px] text-left hidden sm:block">
+                    <div class="font-semibold text-brand-darkText leading-none"><span id="cart-count">0</span> items</div>
+                    <div class="text-brand-mutedText text-[9px] leading-tight mt-0.5">$<span id="cart-total">0.00</span></div>
+                </div>
+                <!-- Badge for Mobile -->
+                <span id="cart-badge-mobile" class="absolute -top-1.5 -right-1.5 bg-brand-gold text-white text-[9px] font-semibold w-4 h-4 rounded-full flex items-center justify-center sm:hidden shadow">0</span>
+            </div>
+            
+            <!-- Mobile Menu Dropdown Toggle (Visible only on small viewports) -->
+            <button id="mobile-menu-toggle" onclick="toggleMobileMenu()" class="lg:hidden text-brand-darkText hover:text-brand-gold focus:outline-none">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Dropdown Navigation Menu Drawer -->
+    <div id="mobile-menu-drawer" class="hidden fixed inset-x-0 top-[73px] bg-white border-b border-brand-border py-4 px-6 z-35 flex-col gap-4 text-xs font-semibold tracking-wider lg:hidden shadow-lg">
+        <a href="#" onclick="showDefaultView(event); toggleMobileMenu();" class="py-1 hover:text-brand-gold transition">HOME</a>
+        <a href="articles.html" class="py-1 hover:text-brand-gold transition">BLOG</a>
+        <a href="faq.html" class="py-1 hover:text-brand-gold transition">ABOUT</a>
+        <a href="admin.html" class="py-1 hover:text-brand-gold transition">ADMIN</a>
+    </div>
+
+    <!-- MAIN WRAPPER FOR SECTIONS -->
+    <main class="flex-grow">
+        <!-- C. HERO SECTION & MARKET FILTERS (Light Minimalist design) -->
+        <section class="relative bg-gradient-to-b from-[#f5ebd8]/20 to-brand-lightBg py-16 md:py-24 px-6 md:px-12 text-center overflow-hidden border-b border-brand-border">
+            <div class="max-w-4xl mx-auto relative z-10">
+                <span class="text-[9px] uppercase tracking-[0.2em] text-brand-gold font-bold bg-white border border-brand-border px-5 py-2 rounded-full mb-6 inline-block shadow-sm">A Quiet Marketplace of Visual Art</span>
+                <h1 class="text-3xl md:text-5xl font-serif font-light text-brand-darkText tracking-wide mb-6 leading-tight">
+                    Clean Digital Resources for <br><span class="font-normal italic">Contemporary Creation</span>
+                </h1>
+                <p class="text-brand-mutedText text-xs md:text-sm mb-12 max-w-xl mx-auto leading-relaxed font-light">
+                    Every image and footage item is published individually (no bundled stacks) to preserve clarity. Safely shielded with transparent anti-theft structures.
+                </p>
+
+                <!-- Search Input Bar -->
+                <div class="max-w-md mx-auto mb-10 relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass text-brand-gold/70 text-xs"></i>
+                    </div>
+                    <input type="text" id="market-search-bar" oninput="handleSearchFilter(this.value)" placeholder="Search individual works, creators..." class="w-full pl-10 pr-4 py-3 rounded-full bg-white border border-brand-border text-brand-darkText text-xs placeholder-brand-mutedText focus:outline-none focus:ring-1 focus:ring-brand-gold transition shadow-sm">
+                </div>
+
+                <!-- Toggle Buttons -->
+                <div class="inline-flex p-1 bg-white border border-brand-border rounded-full shadow-sm">
+                    <button id="toggle-video-btn" onclick="switchMarketType('video')" class="px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider transition flex items-center gap-2 focus:outline-none text-white bg-brand-darkText">
+                        <i class="fa-solid fa-video"></i> VIDEO CLIPS
+                    </button>
+                    <button id="toggle-photo-btn" onclick="switchMarketType('photo')" class="px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider transition flex items-center gap-2 focus:outline-none text-brand-mutedText hover:text-brand-darkText">
+                        <i class="fa-solid fa-image"></i> PHOTO PRINTS
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- D. COMMERCIAL MARKETPLACE GRID (DYNAMIC VIEWPORT-AWARE) -->
+        <section class="max-w-7xl mx-auto px-6 md:px-12 py-8 md:py-16">
+            <!-- Grid Container -->
+            <div id="marketplace-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 md:gap-8">
+                <!-- Dynamically populated via Javascript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-20">
+                <i class="fa-solid fa-cube text-4xl text-brand-lightGold mb-4 animate-pulse"></i>
+                <h3 class="text-sm font-semibold text-brand-darkText">No items found</h3>
+                <p class="text-brand-mutedText text-xs mt-1">Please try searching with another keyword.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- F. TELEGRAM-INTEGRATED INSTANT QR CHECKOUT POPUP -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 bg-brand-darkText/60 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white border border-brand-border rounded-3xl w-full max-w-lg p-6 md:p-8 relative shadow-2xl my-8">
+            <button onclick="closeCheckoutModal()" class="absolute top-6 right-6 text-brand-mutedText hover:text-brand-darkText bg-brand-lightBg p-2 rounded-full transition focus:outline-none">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            
+            <div class="text-center">
+                <span class="bg-brand-lightGold/60 text-brand-gold border border-brand-gold/20 text-[10px] tracking-wider font-bold py-1.5 px-4 rounded-full inline-flex items-center gap-1.5 mb-6 uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse"></span> Protected Artwork Delivery
+                </span>
+                
+                <h3 class="text-lg font-title tracking-wider text-brand-darkText mb-2">Acquire Artwork</h3>
+                <p class="text-brand-mutedText text-xs mb-6 max-w-sm mx-auto leading-relaxed">To claim ownership of the high-resolution watermark-free file, wire the payment below. Send a screenshot of the receipt via Telegram for instant download activation.</p>
+                
+                <!-- Financial details board -->
+                <div class="bg-brand-lightBg border border-brand-border rounded-2xl p-5 mb-6 text-left space-y-3">
+                    <div class="flex justify-between items-center text-xs border-b border-brand-border pb-2">
+                        <span class="text-brand-mutedText font-medium">Work Title:</span>
+                        <span id="checkout-item-title" class="text-brand-darkText font-bold max-w-[200px] truncate">Autumn in Sapa</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-brand-mutedText font-medium">Total Cost:</span>
+                        <div class="text-right">
+                            <span class="text-brand-mutedText text-[11px] mr-2">($<span id="checkout-item-price-usd">0.00</span> USD)</span>
+                            <span class="text-sm font-bold text-brand-gold"><span id="checkout-item-price-vnd">0</span> VND</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mock Payment QR code -->
+                <div class="bg-white p-3 rounded-2xl inline-block mb-6 border border-brand-border relative">
+                    <div class="anti-theft-shield" oncontextmenu="return false;"></div>
+                    <div id="checkout-qr-container" class="w-40 h-40 flex items-center justify-center bg-gray-50 rounded-xl">
+                        <img id="checkout-qr-image" src="" alt="Payment QR" class="w-full h-full object-contain">
+                    </div>
+                </div>
+
+                <!-- Bank account detail list -->
+                <div class="bg-brand-lightBg/50 border border-brand-border rounded-xl p-4 text-xs text-left mb-6 space-y-2 font-mono">
+                    <div class="flex justify-between"><span class="text-brand-mutedText text-[10px] uppercase font-sans">Bank Institution:</span><span class="text-brand-darkText font-bold">MBBANK</span></div>
+                    <div class="flex justify-between"><span class="text-brand-mutedText text-[10px] uppercase font-sans">Account number:</span><span class="text-brand-gold font-bold select-all">0968686868</span></div>
+                    <div class="flex justify-between"><span class="text-brand-mutedText text-[10px] uppercase font-sans">Beneficiary Name:</span><span class="text-brand-darkText">NGUYEN VAN SANDER</span></div>
+                    <div class="flex justify-between"><span class="text-brand-mutedText text-[10px] uppercase font-sans">Payment Memo:</span><span id="checkout-notes" class="text-brand-darkText font-bold select-all">SUTERSTOCK 203849</span></div>
+                </div>
+
+                <!-- Telegram redirect button -->
+                <a id="checkout-telegram-btn" href="#" target="_blank" class="w-full bg-[#1c1c1c] hover:bg-[#b8926a] text-white font-semibold text-xs tracking-widest uppercase py-4 px-6 rounded-xl transition duration-300 flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-brands fa-telegram text-sm"></i> Send Invoice to Telegram: @sandermedia
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PUBLISH SUCCESS MODAL -->
+    <div id="publish-success-modal" class="fixed inset-0 z-50 bg-brand-darkText/60 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white border border-brand-border rounded-3xl w-full max-w-md p-6 md:p-8 relative shadow-2xl my-8 text-center">
+            <button onclick="closePublishSuccessModal()" class="absolute top-6 right-6 text-brand-mutedText hover:text-brand-darkText bg-brand-lightBg p-2 rounded-full transition focus:outline-none">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            
+            <div class="w-16 h-16 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-100">
+                <i class="fa-solid fa-circle-check text-2xl"></i>
+            </div>
+            
+            <h3 class="text-lg font-title tracking-wider text-brand-darkText mb-2">Artwork Published!</h3>
+            <p class="text-brand-mutedText text-xs mb-6 max-w-sm mx-auto leading-relaxed">Your artwork has been successfully published to the gallery. Copy the permanent link below to share with your customers.</p>
+            
+            <div class="space-y-4">
+                <!-- Shareable link container -->
+                <div class="relative bg-brand-lightBg border border-brand-border rounded-xl p-3 text-left font-sans">
+                    <span class="block text-[8px] font-bold text-brand-mutedText uppercase tracking-widest mb-1.5">Permanent Shareable Link</span>
+                    <div class="flex gap-2 items-center">
+                        <input id="share-link-input" type="text" readonly class="bg-transparent text-[11px] font-mono text-brand-darkText focus:outline-none flex-grow select-all truncate" value="">
+                        <button onclick="copyShareLink()" id="copy-share-btn" class="bg-brand-darkText hover:bg-brand-gold text-white font-semibold text-[9px] px-3 py-1.5 rounded-lg border border-brand-border transition duration-300 uppercase tracking-wider shrink-0 shadow-sm">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Notice clarifying local vs remote file -->
+                <div id="share-link-notice" class="text-[10px] text-[#8f7052] bg-[#fbf8f3] border border-[#f5ebd8] rounded-xl p-3 text-left leading-relaxed">
+                    <i class="fa-solid fa-circle-info mr-1"></i> <strong>Tip:</strong> This permanent link carries the artwork data directly. Send it to anyone so they can view and buy your art!
+                </div>
+                
+                <div class="flex gap-3 pt-2">
+                    <a id="view-product-btn" href="#" target="_blank" class="flex-1 bg-brand-lightBg hover:bg-[#eae6df] text-brand-darkText font-semibold text-xs py-3 px-4 rounded-xl transition duration-300 border border-brand-border text-center">
+                        <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> View Page
+                    </a>
+                    <button onclick="closePublishSuccessModal()" class="flex-grow bg-brand-darkText hover:bg-brand-gold text-white font-semibold text-xs py-3 px-4 rounded-xl transition duration-300 shadow-sm">
+                        Back to Studio
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DYNAMIC SHOPPING CART SLIDE OVER -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-brand-darkText/60 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-white border border-brand-border rounded-3xl w-full max-w-md p-6 relative shadow-2xl">
+            <button onclick="toggleCartModal()" class="absolute top-6 right-6 text-brand-mutedText hover:text-brand-darkText bg-brand-lightBg p-2 rounded-full transition">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            <h3 class="text-base font-title tracking-wider text-brand-darkText mb-6 flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-brand-gold"></i> Shopping Bag
+            </h3>
+            
+            <div id="cart-items-container" class="space-y-4 max-h-[280px] overflow-y-auto pr-2">
+                <!-- Items populated by JS -->
+            </div>
+            
+            <div class="border-t border-brand-border mt-6 pt-6 space-y-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-brand-mutedText text-xs font-medium">Subtotal:</span>
+                    <span class="text-lg font-bold text-brand-darkText">$<span id="cart-modal-total">0.00</span></span>
+                </div>
+                <button onclick="checkoutCart()" class="w-full bg-brand-darkText hover:bg-brand-gold text-white font-semibold text-xs tracking-widest uppercase py-3.5 px-6 rounded-xl transition duration-300 shadow-md">
+                    Proceed to checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- H. DESIGNER FOOTER & ARTISTIC CONTACT BLOCK (Crisp white art space) -->
+    <section class="bg-white text-brand-darkText py-16 md:py-24 px-6 md:px-12 mt-auto border-t border-brand-border">
+        <div class="max-w-7xl mx-auto">
+            <!-- Contact Header & Visual Overlap Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+                <!-- Headline text -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-[9px] uppercase tracking-[0.2em] text-brand-gold font-bold">Artistic Inquiries</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-light text-brand-darkText leading-tight">
+                        Curation of <br><em>Authentic Vision</em>
+                    </h2>
+                    <p class="text-brand-mutedText text-xs md:text-sm leading-relaxed font-light">
+                        Collaborate with us, inquire about custom photography series, or obtain large-volume licensing keys. Suter-Stock team will respond within 24 business hours.
+                    </p>
+                </div>
+                
+                <!-- Collage Overlapping Catalog Images -->
+                <div class="lg:col-span-7 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-[420px] h-[300px] mt-6 md:mt-0">
+                        <div class="absolute top-0 left-0 w-[240px] h-[200px] rounded-2xl overflow-hidden shadow-xl border border-brand-border rotate-[-6deg] transition hover:rotate-0 duration-500 bg-brand-lightBg z-10">
+                            <!-- Overlay shield -->
+                            <div class="anti-theft-shield" oncontextmenu="return false;"></div>
+                            <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&q=80&w=400" alt="Catalog sample 1" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute bottom-0 right-0 w-[240px] h-[200px] rounded-2xl overflow-hidden shadow-xl border border-brand-border rotate-[4deg] transition hover:rotate-0 duration-500 bg-brand-lightBg z-20">
+                            <!-- Overlay shield -->
+                            <div class="anti-theft-shield" oncontextmenu="return false;"></div>
+                            <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&q=80&w=400" alt="Catalog sample 2" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Underline Input Form -->
+            <div class="max-w-4xl border-t border-brand-border pt-16">
+                <form id="artistic-contact-form" onsubmit="handleContactSubmit(event)" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="relative">
+                            <input type="text" required id="contact-fname" class="peer w-full bg-transparent border-b border-brand-border py-2.5 focus:outline-none focus:border-brand-darkText transition text-brand-darkText text-xs placeholder-transparent">
+                            <label class="absolute left-0 top-2.5 text-brand-mutedText pointer-events-none transition-all duration-300 peer-placeholder-shown:text-xs peer-placeholder-shown:text-brand-mutedText peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-gold uppercase tracking-widest font-semibold">First Name</label>
+                        </div>
+                        <div class="relative">
+                            <input type="text" required id="contact-lname" class="peer w-full bg-transparent border-b border-brand-border py-2.5 focus:outline-none focus:border-brand-darkText transition text-brand-darkText text-xs placeholder-transparent">
+                            <label class="absolute left-0 top-2.5 text-brand-mutedText pointer-events-none transition-all duration-300 peer-placeholder-shown:text-xs peer-placeholder-shown:text-brand-mutedText peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-gold uppercase tracking-widest font-semibold">Last Name</label>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="relative">
+                            <input type="email" required id="contact-email" class="peer w-full bg-transparent border-b border-brand-border py-2.5 focus:outline-none focus:border-brand-darkText transition text-brand-darkText text-xs placeholder-transparent">
+                            <label class="absolute left-0 top-2.5 text-brand-mutedText pointer-events-none transition-all duration-300 peer-placeholder-shown:text-xs peer-placeholder-shown:text-brand-mutedText peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-gold uppercase tracking-widest font-semibold">Contact Email</label>
+                        </div>
+                        <div class="relative">
+                            <input type="text" required id="contact-subject" class="peer w-full bg-transparent border-b border-brand-border py-2.5 focus:outline-none focus:border-brand-darkText transition text-brand-darkText text-xs placeholder-transparent">
+                            <label class="absolute left-0 top-2.5 text-brand-mutedText pointer-events-none transition-all duration-300 peer-placeholder-shown:text-xs peer-placeholder-shown:text-brand-mutedText peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-gold uppercase tracking-widest font-semibold">Subject</label>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <textarea required id="contact-message" rows="3" class="peer w-full bg-transparent border-b border-brand-border py-2.5 focus:outline-none focus:border-brand-darkText transition text-brand-darkText text-xs placeholder-transparent resize-none"></textarea>
+                        <label class="absolute left-0 top-2.5 text-brand-mutedText pointer-events-none transition-all duration-300 peer-placeholder-shown:text-xs peer-placeholder-shown:text-brand-mutedText peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-brand-gold uppercase tracking-widest font-semibold">Message Details</label>
+                    </div>
+
+                    <button type="submit" class="bg-brand-darkText hover:bg-brand-gold text-white font-semibold uppercase tracking-widest text-[10px] py-4 px-10 rounded transition duration-300 flex items-center gap-2">
+                        Submit Message <i class="fa-solid fa-paper-plane text-[9px]"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Black Footer Core -->
+    <footer class="bg-brand-darkText text-white py-12 px-6 md:px-12 border-t border-brand-border">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <!-- Branding typography -->
+            <div class="text-center md:text-left">
+                <span class="font-title tracking-widest text-lg font-bold text-brand-lightGold">SUTERSTOCK</span>
+                <p class="text-brand-mutedText text-[10px] mt-2">© 2026 Suter-Stock. All rights reserved.</p>
+            </div>
+
+            <!-- Social Media Icons & Top Button -->
+            <div class="flex items-center gap-6">
+                <!-- Social media -->
+                <div class="flex items-center gap-4 text-brand-mutedText">
+                    <a href="#" class="hover:text-brand-gold transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-brand-gold transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-brand-gold transition"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" class="hover:text-brand-gold transition"><i class="fa-brands fa-behance"></i></a>
+                </div>
+
+                <!-- Back to top button -->
+                <button onclick="scrollToTop()" class="w-10 h-10 rounded-full border border-white/10 hover:border-brand-gold hover:bg-brand-gold/10 flex items-center justify-center transition focus:outline-none">
+                    <i class="fa-solid fa-arrow-up text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT LOGIC BLOCK -->
+    <script>
+        const USD_TO_VND_RATE = 25450;
+
+        // Current user session data
+        let currentSeller = null; 
+        let activeMarketType = 'video'; // 'video' or 'photo'
+        let searchQuery = '';
+        let shoppingCart = [];
+
+        // Seed initial asset dataset: Rải lẻ các ảnh thay vì gộp album
+        let assetsDatabase = [
+            {
+                id: "v-sapa-autumn",
+                type: "video",
+                title: "Autumn Fields in Sapa Valley",
+                description: "Yellow terraced fields captured in pristine 4K resolution under the soft autumn sunlight of Muong Hoa.",
+                price: 19.99,
+                seller: "sander_media",
+                salesCount: 12,
+                specs: { resolution: "4K UHD", fps: "60 FPS", duration: "30s", format: "MP4" },
+                mediaUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+                thumbnail: "https://images.unsplash.com/photo-1508873696983-2df519f0397e?auto=format&fit=crop&q=80&w=400",
+                created_at: Date.now() - 3600000 * 2,
+                isHot: true
+            },
+            {
+                id: "v-hanoi-street",
+                type: "video",
+                title: "Rain Showers in Hanoi Old Quarter",
+                description: "A slow-paced street view of Hanoi through traditional rickshaws traveling by Hoan Kiem Lake.",
+                price: 14.50,
+                seller: "hanoian_creations",
+                salesCount: 8,
+                specs: { resolution: "1080p FHD", fps: "30 FPS", duration: "45s", format: "MP4" },
+                mediaUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+                thumbnail: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=400",
+                created_at: Date.now() - 3600000 * 5,
+                isHot: false
+            },
+            {
+                id: "p-hagiang-kid-1",
+                type: "photo",
+                title: "Highland Boy of Ha Giang",
+                description: "Pristine individual portrait capturing the raw gaze of a local boy wearing traditional woven headgear.",
+                price: 9.99,
+                seller: "newbie_photographer",
+                salesCount: 2,
+                thumbnail: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=600",
+                created_at: Date.now() - 3600000 * 24,
+                isHot: false
+            },
+            {
+                id: "p-hagiang-kid-2",
+                type: "photo",
+                title: "Smiling Girl in Highland Field",
+                description: "Pristine individual close-up portrait of a local girl in buckwheat flower fields, Ha Giang.",
+                price: 9.99,
+                seller: "newbie_photographer",
+                salesCount: 3,
+                thumbnail: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&q=80&w=600",
+                created_at: Date.now() - 3600000 * 25,
+                isHot: false
+            },
+            {
+                id: "p-mucangchai-terrace",
+                type: "photo",
+                title: "Golden Hour Rice Terrace Print",
+                description: "Individual fine art photography crop focusing on the geometric layout of Mu Cang Chai rice curves.",
+                price: 12.00,
+                seller: "sander_media",
+                salesCount: 42,
+                thumbnail: "https://images.unsplash.com/photo-1500627869374-13cd993b1115?auto=format&fit=crop&q=80&w=600",
+                created_at: Date.now() - 1200000,
+                isHot: true
+            },
+            {
+                id: "p-vietnam-coastline",
+                type: "photo",
+                title: "Misty Sunrise Over Halong Bay Peak",
+                description: "Individual fine art print capturing a singular limestone peak floating above calm waters.",
+                price: 15.00,
+                seller: "sander_media",
+                salesCount: 19,
+                thumbnail: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&q=80&w=600",
+                created_at: Date.now() - 3600000 * 8,
+                isHot: false
+            }
+        ];
+
+        // Helper: resolve image URL for /uploads/ paths
+        function resolveImageUrl(url) {
+            if (!url) return '';
+            if (url.startsWith('data:') || url.startsWith('http://') || url.startsWith('https://')) return url;
+            return window.location.origin + url;
+        }
+
+        // ===== LOAD FROM SERVER API (critical for cross-device sync) =====
+        async function loadServerAssets() {
+            try {
+                const res = await fetch('/api/assets', { cache: 'no-store' });
+                if (!res.ok) return;
+                const serverDb = await res.json();
+                const serverItems = Object.values(serverDb);
+                serverItems.forEach(item => {
+                    // Resolve /uploads/ paths to full URL
+                    if (item.thumbnail) item.thumbnail = resolveImageUrl(item.thumbnail);
+                    if (item.subImages) item.subImages = item.subImages.map(resolveImageUrl);
+                    // Add defaults for missing fields
+                    if (!item.specs) item.specs = { resolution: 'High Res', fps: '-', duration: '-', format: 'JPG' };
+                    if (!item.salesCount) item.salesCount = 0;
+                    if (!item.created_at) item.created_at = Date.now();
+                    // Insert at top or update existing
+                    const idx = assetsDatabase.findIndex(i => i.id === item.id);
+                    if (idx !== -1) {
+                        assetsDatabase[idx] = item;
+                    } else {
+                        assetsDatabase.unshift(item);
+                    }
+                });
+                console.log(`Loaded ${serverItems.length} items from server. Total: ${assetsDatabase.length}`);
+                renderMarketplace();
+            } catch(e) {
+                console.warn('Server offline, using local data only:', e);
+            }
+        }
+
+        // Close welcome banner logic
+        document.getElementById('close-banner-btn').addEventListener('click', function() {
+            const banner = document.getElementById('welcome-banner');
+            banner.classList.add('-translate-y-full', 'opacity-0');
+            setTimeout(() => {
+                banner.remove();
+            }, 500);
+        });
+
+
+        // Mobile Menu Drawer toggle
+        let mobileMenuOpen = false;
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-menu-drawer');
+            mobileMenuOpen = !mobileMenuOpen;
+            if(mobileMenuOpen) {
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+            } else {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }
+        }
+
+        // Show default view
+        function showDefaultView(e) {
+            if(e) e.preventDefault();
+            searchQuery = '';
+            document.getElementById('market-search-bar').value = '';
+            renderMarketplace();
+        }
+
+        // Switch Market Type
+        function switchMarketType(type) {
+            activeMarketType = type;
+            const videoBtn = document.getElementById('toggle-video-btn');
+            const photoBtn = document.getElementById('toggle-photo-btn');
+
+            if(type === 'video') {
+                videoBtn.className = "px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider transition flex items-center gap-2 focus:outline-none text-white bg-brand-darkText";
+                photoBtn.className = "px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider transition flex items-center gap-2 focus:outline-none text-brand-mutedText hover:text-brand-darkText";
+            } else {
+                photoBtn.className = "px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider transition flex items-center gap-2 focus:outline-none text-white bg-brand-darkText";
+                videoBtn.className = "px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider transition flex items-center gap-2 focus:outline-none text-brand-mutedText hover:text-brand-darkText";
+            }
+            renderMarketplace();
+        }
+
+        // Search Filter
+        function handleSearchFilter(query) {
+            searchQuery = query.toLowerCase().trim();
+            renderMarketplace();
+        }
+
+        // Smart Uploader Auto Detection
+        let detectedType = 'photo'; 
+        let selectedFileBlobUrl = '';
+        let uploadedBase64Data = '';
+        let uploadedSubImagesBase64 = [];
+
+        // Handle main image file selection
+        setTimeout(() => {
+            const mainUploader = document.getElementById('pub-image-file');
+            const mainUploaderName = document.getElementById('pub-image-name');
+            if (mainUploader) {
+                mainUploader.addEventListener('change', (e) => {
+                    if (e.target.files.length > 0) {
+                        const file = e.target.files[0];
+                        mainUploaderName.textContent = file.name;
+                        
+                        const extension = file.name.split('.').pop().toLowerCase();
+                        
+                        const reader = new FileReader();
+                        reader.onload = function(evt) {
+                            uploadedBase64Data = evt.target.result;
+                        };
+                        reader.readAsDataURL(file);
+
+                        if (['mp4', 'mov'].includes(extension)) {
+                            detectedType = 'video';
+                        } else {
+                            detectedType = 'photo';
+                        }
+                    }
+                });
+            }
+
+            const subUploader = document.getElementById('pub-sub-images');
+            const subUploaderName = document.getElementById('pub-sub-images-name');
+            if (subUploader) {
+                subUploader.addEventListener('change', (e) => {
+                    uploadedSubImagesBase64 = [];
+                    if (e.target.files.length > 0) {
+                        const files = Array.from(e.target.files);
+                        const names = files.map(f => f.name).join(', ');
+                        subUploaderName.textContent = names;
+
+                        files.forEach(file => {
+                            const reader = new FileReader();
+                            reader.onload = function(evt) {
+                                uploadedSubImagesBase64.push(evt.target.result);
+                            };
+                            reader.readAsDataURL(file);
+                        });
+                    }
+                });
+            }
+        }, 100);
+
+        function generateFingerprint(base64Str) {
+            let hash = 0;
+            if (!base64Str || base64Str.length === 0) return `STK-HASH-${Math.floor(100000 + Math.random() * 900000)}`;
+            for (let i = 0; i < base64Str.length; i++) {
+                const char = base64Str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash |= 0; 
+            }
+            const positiveHash = Math.abs(hash).toString(16).toUpperCase();
+            const timePart = Date.now().toString(16).toUpperCase();
+            return `STK-HASH-${positiveHash}-${timePart}`;
+        }
+
+        function watermarkImage(base64Str, watermarkText) {
+            return new Promise((resolve) => {
+                if (!base64Str || !base64Str.startsWith('data:image')) {
+                    resolve(base64Str);
+                    return;
+                }
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = img.naturalWidth || img.width;
+                    canvas.height = img.naturalHeight || img.height;
+                    
+                    ctx.drawImage(img, 0, 0);
+                    
+                    ctx.save();
+                    const angle = -35 * Math.PI / 180;
+                    ctx.rotate(angle);
+                    
+                    const fontSize = Math.max(16, Math.round(canvas.width / 18));
+                    ctx.font = `bold ${fontSize}px "Montserrat", sans-serif`;
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.15)';
+                    ctx.shadowBlur = 4;
+                    ctx.textAlign = 'center';
+                    
+                    const text = watermarkText || 'SUTERSTOCK';
+                    const stepX = Math.max(200, canvas.width / 2);
+                    const stepY = Math.max(200, canvas.height / 2);
+                    
+                    for (let x = -canvas.width; x < canvas.width * 2; x += stepX) {
+                        for (let y = -canvas.height; y < canvas.height * 2; y += stepY) {
+                            ctx.fillText(text, x, y);
+                        }
+                    }
+                    
+                    ctx.restore();
+                    resolve(canvas.toDataURL('image/jpeg', 0.85));
+                };
+                img.onerror = function() {
+                    resolve(base64Str);
+                };
+                img.src = base64Str;
+            });
+        }
+
+        // Publish asset to grid
+        async function publishAsset() {
+            if(!currentSeller) {
+                alert('Vui lòng đăng ký studio trước khi đăng bán sản phẩm!');
+                window.location.href = "register.html";
+                return;
+            }
+
+            const title = document.getElementById('pub-title').value.trim();
+            const description = document.getElementById('pub-description').value.trim();
+            const keywords = document.getElementById('pub-keywords').value.trim();
+            
+            // Get copyright info
+            const owner = document.getElementById('copyright-owner').value.trim();
+            const year = document.getElementById('copyright-year').value.trim();
+            const license = document.getElementById('copyright-license').value;
+            const attribution = document.getElementById('copyright-attribution').value.trim();
+            const terms = document.getElementById('copyright-terms').value.trim();
+            
+            // Get publish details
+            const publishDate = document.getElementById('publish-date').value;
+            const applyWatermark = document.getElementById('publish-watermark').checked;
+
+            if(!title) {
+                alert('Vui lòng nhập tiêu đề tác phẩm!');
+                return;
+            }
+
+            if (year && !/^\d{4}$/.test(year)) {
+                alert('Năm công bố bản quyền phải là số có 4 chữ số (ví dụ: 2026)!');
+                return;
+            }
+
+            const price = parseFloat(document.getElementById('pub-price').value) || 19.99;
+
+            const watermarkText = owner ? `© ${owner} - SUTERSTOCK` : 'SUTERSTOCK';
+            
+            let mainWatermarked = uploadedBase64Data;
+            let subWatermarkedList = [...uploadedSubImagesBase64];
+
+            if (applyWatermark) {
+                if (uploadedBase64Data) {
+                    mainWatermarked = await watermarkImage(uploadedBase64Data, watermarkText);
+                }
+                for (let i = 0; i < subWatermarkedList.length; i++) {
+                    subWatermarkedList[i] = await watermarkImage(subWatermarkedList[i], watermarkText);
+                }
+            }
+
+            const fingerprint = generateFingerprint(uploadedBase64Data || title);
+
+            let newAsset = {
+                id: `user-pub-${Date.now()}`,
+                type: detectedType,
+                title: title,
+                description: description || title, 
+                price: price,
+                seller: currentSeller,
+                salesCount: 0,
+                created_at: Date.now(),
+                isHot: false,
+                fingerprint: fingerprint,
+                originalMediaUrl: uploadedBase64Data, 
+                originalSubImages: [...uploadedSubImagesBase64], 
+                subImages: subWatermarkedList,
+                copyright: {
+                    owner,
+                    year,
+                    license,
+                    attribution,
+                    terms,
+                    publishDate,
+                    watermark: applyWatermark,
+                    keywords
+                }
+            };
+
+            if(detectedType === 'video') {
+                newAsset.specs = { resolution: "1080p HD", fps: "30 FPS", duration: "10s", format: "MP4" };
+                newAsset.mediaUrl = uploadedBase64Data || selectedFileBlobUrl || "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
+                newAsset.thumbnail = "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=400";
+            } else {
+                newAsset.thumbnail = mainWatermarked || selectedFileBlobUrl || "https://images.unsplash.com/photo-1500627869374-13cd993b1115?auto=format&fit=crop&q=80&w=400";
+            }
+
+            // Save user published assets to localStorage so detail.html can access them!
+            let localDb = {};
+            try {
+                const stored = localStorage.getItem('suter_local_assets');
+                if(stored) localDb = JSON.parse(stored);
+            } catch(e) {}
+            localDb[newAsset.id] = newAsset;
+            localStorage.setItem('suter_local_assets', JSON.stringify(localDb));
+
+            assetsDatabase.unshift(newAsset);
+
+            // Generate permanent query link
+            const baseUrl = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+            
+            let shareThumbnail = newAsset.thumbnail;
+            let shareMediaUrl = newAsset.mediaUrl || '';
+            
+            // If the thumbnail or media is a local file (base64 data), use a premium online fallback so the link stays short and works on all devices!
+            if (shareThumbnail.startsWith('data:')) {
+                shareThumbnail = newAsset.type === 'video'
+                    ? "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=400"
+                    : "https://images.unsplash.com/photo-1500627869374-13cd993b1115?auto=format&fit=crop&q=80&w=400";
+            }
+            if (shareMediaUrl.startsWith('data:')) {
+                shareMediaUrl = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
+            }
+
+            const copyright = newAsset.copyright || {};
+            const detailUrl = `${baseUrl}detail.html?id=${newAsset.id}` +
+                `&title=${encodeURIComponent(newAsset.title)}` +
+                `&price=${newAsset.price}` +
+                `&seller=${encodeURIComponent(newAsset.seller)}` +
+                `&thumbnail=${encodeURIComponent(shareThumbnail)}` +
+                `&mediaUrl=${encodeURIComponent(shareMediaUrl)}` +
+                `&type=${newAsset.type}` +
+                `&owner=${encodeURIComponent(copyright.owner || '')}` +
+                `&year=${encodeURIComponent(copyright.year || '')}` +
+                `&license=${encodeURIComponent(copyright.license || '')}` +
+                `&attribution=${encodeURIComponent(copyright.attribution || '')}` +
+                `&terms=${encodeURIComponent(copyright.terms || '')}` +
+                `&keywords=${encodeURIComponent(copyright.keywords || '')}` +
+                `&publishDate=${encodeURIComponent(copyright.publishDate || '')}`;
+
+            document.getElementById('pub-title').value = '';
+            if (document.getElementById('pub-description')) document.getElementById('pub-description').value = '';
+            if (document.getElementById('pub-keywords')) document.getElementById('pub-keywords').value = '';
+            if (document.getElementById('pub-price')) document.getElementById('pub-price').value = '19.99';
+            
+            const imgInput = document.getElementById('pub-image-file');
+            const subImgInput = document.getElementById('pub-sub-images');
+            if (imgInput) imgInput.value = '';
+            if (subImgInput) subImgInput.value = '';
+
+            const imgName = document.getElementById('pub-image-name');
+            const subImgName = document.getElementById('pub-sub-images-name');
+            if (imgName) imgName.textContent = "Không có tệp nào được chọn";
+            if (subImgName) subImgName.textContent = "Không có tệp nào được chọn";
+            
+            const hasLocalFile = uploadedBase64Data !== '';
+            
+            selectedFileBlobUrl = '';
+            uploadedBase64Data = '';
+            uploadedSubImagesBase64 = [];
+
+            switchMarketType(detectedType);
+            showPublishSuccessModal(detailUrl, hasLocalFile);
+        }
+
+        // Publish Success Modal Helper Functions
+        function showPublishSuccessModal(link, hasLocalFile) {
+            document.getElementById('share-link-input').value = link;
+            document.getElementById('view-product-btn').href = link;
+            
+            const noticeEl = document.getElementById('share-link-notice');
+            if (hasLocalFile) {
+                noticeEl.className = "text-[10px] text-[#a23b3b] bg-[#fdf2f2] border border-[#fde2e2] rounded-xl p-3 text-left leading-relaxed";
+                noticeEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> <strong>Note:</strong> You uploaded a local file. The generated link is very long and might not open on chat apps. For a cleaner shareable link, use a video URL (like YouTube) or a remote image URL instead of direct file uploads.`;
+            } else {
+                noticeEl.className = "text-[10px] text-[#8f7052] bg-[#fbf8f3] border border-[#f5ebd8] rounded-xl p-3 text-left leading-relaxed";
+                noticeEl.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> <strong>Tip:</strong> This permanent link carries the artwork data directly. Send it to anyone so they can view and buy your art!`;
+            }
+            
+            const modal = document.getElementById('publish-success-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePublishSuccessModal() {
+            const modal = document.getElementById('publish-success-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyShareLink() {
+            const copyText = document.getElementById('share-link-input');
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value).then(() => {
+                const btn = document.getElementById('copy-share-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> Copied`;
+                btn.className = "bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[9px] px-3 py-1.5 rounded-lg border border-emerald-500 transition duration-300 uppercase tracking-wider shrink-0 shadow-sm";
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.className = "bg-brand-darkText hover:bg-brand-gold text-white font-semibold text-[9px] px-3 py-1.5 rounded-lg border border-brand-border transition duration-300 uppercase tracking-wider shrink-0 shadow-sm";
+                }, 2000);
+            }).catch(err => {
+                console.error("Failed to copy link: ", err);
+            });
+        }
+
+        // Payout trigger
+        function requestPayout() {
+            alert('Your request has been routed to our accounts. Revenues are fully audited and wired on the 5th of every month!');
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+
+        // Render Marketplace Grid
+        function renderMarketplace() {
+            const grid = document.getElementById('marketplace-grid');
+            const empty = document.getElementById('empty-state');
+            grid.innerHTML = '';
+            
+            let filtered = assetsDatabase.filter(item => {
+                if(item.type !== activeMarketType) return false;
+                if(item.status && item.status !== 'published') return false;
+                if(searchQuery !== '') {
+                    return item.title.toLowerCase().includes(searchQuery) || 
+                           item.seller.toLowerCase().includes(searchQuery) ||
+                           item.description.toLowerCase().includes(searchQuery);
+                }
+                return true;
+            });
+
+            if(filtered.length === 0) {
+                empty.classList.remove('hidden');
+                grid.classList.add('hidden');
+                return;
+            } else {
+                empty.classList.add('hidden');
+                grid.classList.remove('hidden');
+            }
+
+            filtered.forEach(item => {
+                const isVerified = item.salesCount > 5;
+                const badgeText = isVerified 
+                    ? `<span class="text-emerald-600 text-[9px] font-medium"><i class="fa-solid fa-circle-check text-emerald-600"></i> ✓ Verified</span>`
+                    : `<span class="text-brand-mutedText text-[9px]">(New Member)</span>`;
+                
+                const hourInMs = 3600000;
+                const isNew = (Date.now() - item.created_at) < hourInMs;
+                let commercialTag = '';
+                if(item.isHot) {
+                    commercialTag = `<span class="absolute top-3 left-3 bg-[#a23b3b] text-white font-semibold text-[8px] px-2 py-0.5 rounded tracking-wider z-40 shadow-sm">🔥 HOT</span>`;
+                } else if(isNew) {
+                    commercialTag = `<span class="absolute top-3 left-3 bg-brand-gold text-white font-semibold text-[8px] px-2 py-0.5 rounded tracking-wider z-40 shadow-sm">⚡ NEW</span>`;
+                }
+
+                // Render individual photo/video frame
+                let mediaHtml = '';
+                if(item.type === 'video') {
+                    let isYoutube = item.mediaUrl.includes('youtube.com') || item.mediaUrl.includes('youtu.be');
+                    let videoElement = '';
+                    
+                    if (isYoutube) {
+                        let videoId = '';
+                        if(item.mediaUrl.includes('v=')) {
+                            videoId = item.mediaUrl.split('v=')[1].split('&')[0];
+                        } else {
+                            videoId = item.mediaUrl.split('/').pop();
+                        }
+                        // Render standard youtube embed iframe with absolute positioning
+                        videoElement = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=0&mute=1&loop=1&playlist=${videoId}&controls=0" class="w-full h-full object-cover absolute inset-0 z-0 pointer-events-none" frameborder="0"></iframe>`;
+                    } else {
+                        videoElement = `<video src="${item.mediaUrl}" loop muted playsinline class="w-full h-full object-cover opacity-0 group-hover:opacity-100 transition duration-300 absolute inset-0 z-0"></video>`;
+                    }
+
+                    mediaHtml = `
+                        <div class="relative w-full h-[220px] rounded-2xl overflow-hidden bg-[#faf9f6] border border-brand-border group-hover:border-brand-gold transition duration-300">
+                            <!-- Anti-theft transparent shield -->
+                            <div class="anti-theft-shield" oncontextmenu="return false;"></div>
+                            
+                            <!-- Main Thumbnail image -->
+                            <img src="${item.thumbnail}" alt="Thumbnail" class="w-full h-full object-cover group-hover:opacity-0 transition duration-300 absolute inset-0 z-10 lazy-load">
+                            
+                            <!-- Video Player -->
+                            ${videoElement}
+                            
+                            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1 z-40">
+                                <span class="bg-white/95 text-[8px] font-medium text-brand-darkText px-2 py-0.5 rounded border border-brand-border shadow-sm">${item.specs.resolution}</span>
+                                <span class="bg-white/95 text-[8px] font-medium text-brand-darkText px-2 py-0.5 rounded border border-brand-border shadow-sm">${item.specs.duration}</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Photo: Rải lẻ từng ảnh không gộp visual stack
+                    mediaHtml = `
+                        <div class="relative w-full h-[220px] rounded-2xl overflow-hidden bg-[#faf9f6] border border-[#eeebe5] group-hover:border-brand-gold transition duration-300 shadow-sm">
+                            <div class="anti-theft-shield" oncontextmenu="return false;"></div>
+                            <img src="${item.thumbnail}" class="w-full h-full object-cover lazy-load" alt="photo print">
+                        </div>
+                    `;
+                }
+
+                const card = document.createElement('div');
+                card.className = "relative group flex flex-col justify-between bg-white border border-[#f4ece3] p-3 rounded-2xl transition duration-300 h-full cursor-pointer hover:shadow-lg";
+                
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.buy-btn-block') || e.target.closest('button')) return;
+                    // Route to dynamic detail landing page for high credibility
+                    window.location.href = `detail.html?id=${item.id}`;
+                });
+
+                card.innerHTML = `
+                    ${commercialTag}
+                    <div class="mb-3.5 relative">
+                        ${mediaHtml}
+                    </div>
+
+                    <div class="space-y-1.5 flex-1 flex flex-col justify-between px-0.5">
+                        <div>
+                            <div class="flex justify-between items-center text-[9px] text-brand-mutedText gap-2 mb-1">
+                                <span class="truncate">By: @${escapeHTML(item.seller)}</span>
+                                ${badgeText}
+                            </div>
+                            
+                            <h3 class="text-xs font-bold text-brand-darkText group-hover:text-brand-gold transition line-clamp-1 leading-tight">${escapeHTML(item.title)}</h3>
+                            <p class="text-[10px] text-brand-mutedText line-clamp-2 leading-relaxed mt-0.5">${escapeHTML(item.description)}</p>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t border-[#f4ece3] pt-3 mt-2 buy-btn-block">
+                            <span class="text-xs font-bold text-brand-gold">$${item.price.toFixed(2)}</span>
+                            <button onclick="addToCart('${item.id}')" class="bg-brand-lightBg hover:bg-brand-gold text-brand-darkText hover:text-white font-semibold text-[9px] px-3 py-1.5 rounded-lg border border-brand-border transition duration-300 uppercase tracking-wider flex items-center gap-1 shadow-sm">
+                                <i class="fa-solid fa-shopping-cart text-[8px]"></i> Select Buy
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                if(item.type === 'video') {
+                    const cardInner = card.querySelector('video');
+                    if (cardInner) {
+                        card.addEventListener('mouseenter', () => cardInner.play());
+                        card.addEventListener('mouseleave', () => {
+                            cardInner.pause();
+                            cardInner.currentTime = 0;
+                        });
+                        
+                        if ('IntersectionObserver' in window) {
+                            const observer = new IntersectionObserver((entries) => {
+                                entries.forEach(entry => {
+                                    if (entry.isIntersecting) {
+                                        cardInner.play();
+                                    } else {
+                                        cardInner.pause();
+                                    }
+                                });
+                            }, { threshold: 0.8 });
+                            observer.observe(card);
+                        }
+                    }
+                }
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Global Anti-Theft Security controls
+        document.addEventListener('contextmenu', (e) => {
+            if (e.target.closest('.anti-theft-shield') || e.target.closest('img') || e.target.closest('video')) {
+                e.preventDefault();
+            }
+        });
+
+        let longPressTimer;
+        document.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.anti-theft-shield') || e.target.closest('img') || e.target.closest('video')) {
+                longPressTimer = setTimeout(() => {
+                    e.preventDefault();
+                }, 400); 
+            }
+        }, { passive: true });
+
+        document.addEventListener('touchend', () => {
+            clearTimeout(longPressTimer);
+        });
+
+        // Cart functions
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+            if(!modal.classList.contains('hidden')) {
+                modal.classList.add('flex');
+                renderCartItems();
+            } else {
+                modal.classList.remove('flex');
+            }
+        }
+
+        function addToCart(assetId) {
+            const item = assetsDatabase.find(i => i.id === assetId);
+            if(!item) return;
+            
+            if (shoppingCart.some(i => i.id === assetId)) {
+                alert('This item is already added in your shopping cart!');
+                return;
+            }
+
+            shoppingCart.push(item);
+            updateCartUI();
+            alert(`Added "${item.title}" to cart successfully!`);
+        }
+
+        function removeFromCart(assetId) {
+            shoppingCart = shoppingCart.filter(i => i.id !== assetId);
+            updateCartUI();
+            renderCartItems();
+        }
+
+        function updateCartUI() {
+            const count = shoppingCart.length;
+            const total = shoppingCart.reduce((sum, item) => sum + item.price, 0);
+
+            document.getElementById('cart-count').textContent = count;
+            document.getElementById('cart-total').textContent = total.toFixed(2);
+            document.getElementById('cart-badge-mobile').textContent = count;
+            document.getElementById('cart-modal-total').textContent = total.toFixed(2);
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+
+            if(shoppingCart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-brand-mutedText">
+                        <i class="fa-solid fa-shopping-basket text-xl mb-2 block"></i>
+                        Cart is empty
+                    </div>
+                `;
+                return;
+            }
+
+            shoppingCart.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "flex items-center justify-between bg-brand-lightBg border border-brand-border p-3 rounded-xl gap-4";
+                itemDiv.innerHTML = `
+                    <div class="flex items-center gap-3 truncate">
+                        <img src="${item.thumbnail}" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                        <div class="truncate">
+                            <h4 class="text-brand-darkText text-xs font-bold truncate leading-tight">${item.title}</h4>
+                            <span class="text-[9px] text-brand-mutedText">By: @${item.seller}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span class="text-brand-gold font-bold text-xs">$${item.price.toFixed(2)}</span>
+                        <button onclick="removeFromCart('${item.id}')" class="text-red-500 hover:text-red-400 transition text-xs">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+
+        function checkoutCart() {
+            if(shoppingCart.length === 0) {
+                alert('Your shopping cart is empty!');
+                return;
+            }
+            toggleCartModal();
+            
+            const combinedTitle = shoppingCart.map(i => i.title).join(', ');
+            const combinedPrice = shoppingCart.reduce((sum, i) => sum + i.price, 0);
+            const sellerList = shoppingCart.map(i => `@${i.seller}`).join(', ');
+            const transactionId = Math.floor(100000 + Math.random() * 900000);
+
+            openCheckoutModalWithInfo(combinedTitle, combinedPrice, sellerList, transactionId);
+            
+            shoppingCart = [];
+            updateCartUI();
+        }
+
+        function triggerCheckoutFlow(assetId) {
+            const item = assetsDatabase.find(i => i.id === assetId);
+            if(!item) return;
+            const transactionId = Math.floor(100000 + Math.random() * 900000);
+            openCheckoutModalWithInfo(item.title, item.price, `@${item.seller}`, transactionId);
+        }
+
+        function openCheckoutModalWithInfo(title, priceUsd, sellerHandles, transactionId) {
+            const priceVnd = Math.round(priceUsd * USD_TO_VND_RATE);
+            const notes = `SUTERSTOCK ${transactionId}`;
+
+            document.getElementById('checkout-item-title').textContent = title;
+            document.getElementById('checkout-item-price-usd').textContent = priceUsd.toFixed(2);
+            document.getElementById('checkout-item-price-vnd').textContent = priceVnd.toLocaleString('vi-VN');
+            document.getElementById('checkout-notes').textContent = notes;
+
+            const qrImage = document.getElementById('checkout-qr-image');
+            const encodedText = encodeURIComponent(`STK: 0968686868 | MBBANK | NGUYEN VAN SANDER | SO TIEN: ${priceVnd} VND | ND: ${notes}`);
+            qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodedText}`;
+
+            const chatInputString = `Hello SanderMedia, I would like to purchase: "${title}" from Shop ${sellerHandles} for $${priceUsd.toFixed(2)} USD (${priceVnd.toLocaleString('vi-VN')} VND). Transaction ID: ${notes}. Here is my bank transfer receipt screenshot: [Attach receipt image]`;
+            const telegramUrl = `https://t.me/sandermedia?text=${encodeURIComponent(chatInputString)}`;
+            
+            const telegramBtn = document.getElementById('checkout-telegram-btn');
+            telegramBtn.href = telegramUrl;
+
+            document.getElementById('checkout-modal').className = "fixed inset-0 z-50 bg-brand-darkText/60 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto";
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').className = "fixed inset-0 z-50 bg-brand-darkText/60 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto";
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const fName = document.getElementById('contact-fname').value;
+            const lName = document.getElementById('contact-lname').value;
+            alert(`Thank you, ${fName} ${lName}! Your inquiry was sent successfully.`);
+            document.getElementById('artistic-contact-form').reset();
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Check query parameters to activate studio
+        window.addEventListener('DOMContentLoaded', async () => {
+
+            // Sync from localStorage to assetsDatabase so local uploads appear on index
+            try {
+                const stored = localStorage.getItem('suter_local_assets');
+                if(stored) {
+                    const localDb = JSON.parse(stored);
+                    Object.values(localDb).forEach(item => {
+                        // Avoid duplicates
+                        if(!assetsDatabase.some(i => i.id === item.id)) {
+                            assetsDatabase.unshift(item);
+                        }
+                    });
+                }
+            } catch(e) {}
+
+            // Sync from server database (server is source of truth, resolves /uploads/ paths)
+            try {
+                const res = await fetch('/api/assets', { cache: 'no-store' });
+                if (res.ok) {
+                    const serverDb = await res.json();
+                    Object.values(serverDb).forEach(item => {
+                        // Resolve /uploads/ image paths to full URLs
+                        if (item.thumbnail) item.thumbnail = resolveImageUrl(item.thumbnail);
+                        if (item.subImages) item.subImages = item.subImages.map(resolveImageUrl);
+                        // Set defaults for missing fields
+                        if (!item.specs) item.specs = { resolution: 'High Res', fps: '-', duration: '-', format: 'JPG' };
+                        if (!item.salesCount) item.salesCount = 0;
+                        if (!item.created_at) item.created_at = Date.now();
+                        // Update or insert
+                        const idx = assetsDatabase.findIndex(i => i.id === item.id);
+                        if (idx !== -1) {
+                            assetsDatabase[idx] = item;
+                        } else {
+                            assetsDatabase.unshift(item);
+                        }
+                    });
+                    console.log('Server items loaded:', Object.keys(serverDb));
+                }
+            } catch(e) {
+                console.warn('Could not sync with server db, using local storage fallback', e);
+            }
+
+            renderMarketplace();
+        });
+    </script>
+</body>
+</html>

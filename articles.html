@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editorial Journal & Creative Insights - Suter-Stock</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        title: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#b8926a',
+                            lightBg: '#faf9f6',
+                            darkText: '#1c1c1c',
+                            mutedText: '#6e6e6e',
+                            border: '#eae6df',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-lightBg text-brand-darkText font-sans min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- Header -->
+    <header class="border-b border-brand-border py-6 px-6 md:px-12 bg-white flex justify-between items-center">
+        <a href="index.html" class="font-title tracking-[0.25em] text-xl font-bold text-brand-darkText hover:text-brand-gold transition flex items-center gap-1.5">
+            SUTER<span class="text-brand-gold font-light">STOCK</span>
+        </a>
+        <a href="index.html" class="text-xs tracking-widest uppercase hover:text-brand-gold transition flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> Back to Gallery
+        </a>
+    </header>
+
+    <!-- Main -->
+    <main class="max-w-6xl mx-auto px-6 py-12 md:py-20 flex-grow w-full">
+        <div class="text-center mb-16">
+            <span class="text-[9px] uppercase tracking-[0.20em] text-brand-gold font-bold bg-white border border-brand-border px-4 py-1.5 rounded-full mb-3 inline-block shadow-sm">Creative Insights</span>
+            <h1 class="text-3xl font-title tracking-wider text-brand-darkText">Editorial Journal</h1>
+            <p class="text-brand-mutedText text-xs mt-2 max-w-md mx-auto">Explore professional technical guides, market demands analysis, and visual trends written directly by our gallery curators.</p>
+        </div>
+
+        <!-- Long Professional Articles Stack -->
+        <div class="space-y-16">
+            
+            <!-- Article 1 -->
+            <article class="bg-white border border-brand-border rounded-3xl p-6 md:p-10 shadow-sm flex flex-col lg:flex-row gap-8 items-center">
+                <div class="w-full lg:w-1/2 rounded-2xl overflow-hidden bg-brand-lightBg h-64 md:h-80 border border-brand-border">
+                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=800" alt="B-Roll 4K" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full lg:w-1/2 space-y-4">
+                    <span class="text-[9px] text-brand-gold font-bold uppercase tracking-widest block">Technical Production Guide</span>
+                    <h2 class="text-xl font-title tracking-wide text-brand-darkText">Mẹo quay Video B-Roll 4K bằng điện thoại bán đắt hàng</h2>
+                    <p class="text-xs text-brand-mutedText leading-relaxed text-justify font-light">
+                        Trong thời đại quảng cáo số phát triển vượt bậc, nhu cầu về các thước phim B-Roll ngắn chất lượng cao tăng trưởng hơn bao giờ hết. Bài viết này hướng dẫn chi tiết cách các tác giả tối ưu hóa cấu hình camera cảm biến điện thoại thông minh để xuất bản video 4K sắc nét đạt chuẩn thương mại.
+                    </p>
+                    <div class="text-xs text-brand-mutedText space-y-2 leading-relaxed font-light">
+                        <p><strong>1. Thiết lập khẩu độ và cân bằng trắng:</strong> Luôn khóa phơi sáng (AE Lock) và cân bằng trắng (White Balance) để tránh hiện tượng nhấp nháy ánh sáng khi di chuyển camera.</p>
+                        <p><strong>2. Kỹ thuật chuyển động Cinematic:</strong> Sử dụng các chuyển động kéo (push-in), trượt ngang (slider) chậm rãi mô phỏng lại chuyển động của các đường ray Dolly chuyên nghiệp.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="bg-white border border-brand-border rounded-3xl p-6 md:p-10 shadow-sm flex flex-col lg:flex-row-reverse gap-8 items-center">
+                <div class="w-full lg:w-1/2 rounded-2xl overflow-hidden bg-brand-lightBg h-64 md:h-80 border border-brand-border">
+                    <img src="https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&q=80&w=800" alt="Color Trend" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full lg:w-1/2 space-y-4">
+                    <span class="text-[9px] text-brand-gold font-bold uppercase tracking-widest block">Visual Color Trends</span>
+                    <h2 class="text-xl font-title tracking-wide text-brand-darkText">Xu hướng màu sắc Album ảnh stock năm 2026</h2>
+                    <p class="text-xs text-brand-mutedText leading-relaxed text-justify font-light">
+                        Màu sắc là yếu tố cốt lõi quyết định cảm xúc và sự thành bại của một tác phẩm nhiếp ảnh. Ban biên tập Suter-Stock tổng hợp phân tích xu hướng dịch chuyển hệ màu sắc từ các nhãn hàng thiết kế lớn trên thế giới cho niên độ 2026.
+                    </p>
+                    <div class="text-xs text-brand-mutedText space-y-2 leading-relaxed font-light">
+                        <p>Các tông màu trầm tĩnh, pastel ấm áp mang hơi hướng cổ điển (Earth tones) kết hợp cùng hệ tương phản dịu mắt đang dần thay thế cho các tông màu bão hòa quá cao. Điều này mang lại sự thư thái và độ tin cậy lớn cho các dự án thương hiệu cao cấp.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="bg-white border border-brand-border rounded-3xl p-6 md:p-10 shadow-sm flex flex-col lg:flex-row gap-8 items-center">
+                <div class="w-full lg:w-1/2 rounded-2xl overflow-hidden bg-brand-lightBg h-64 md:h-80 border border-brand-border">
+                    <img src="https://images.unsplash.com/photo-1542744094-3a31f103e35f?auto=format&fit=crop&q=80&w=800" alt="Title optimization" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full lg:w-1/2 space-y-4">
+                    <span class="text-[9px] text-brand-gold font-bold uppercase tracking-widest block">Marketing & Copywriting</span>
+                    <h2 class="text-xl font-title tracking-wide text-brand-darkText">Cách đặt tiêu đề tối ưu tâm lý người mua</h2>
+                    <p class="text-xs text-brand-mutedText leading-relaxed text-justify font-light">
+                        Một tác phẩm tốt cần đi kèm một mô tả trực quan và khoa học để thuật toán tìm kiếm và khách hàng doanh nghiệp có thể tiếp cận nhanh nhất.
+                    </p>
+                    <div class="text-xs text-brand-mutedText space-y-2 leading-relaxed font-light">
+                        <p><strong>Đặt tên theo chủ thể và bối cảnh cụ thể:</strong> Thay vì đặt những tiêu đề trừu tượng mang tính cảm xúc cá nhân, hãy tập trung miêu tả chính xác chủ thể, góc chụp, thời gian và địa điểm. Điều này hỗ trợ các bộ phận sáng tạo quảng cáo lọc chính xác nhu cầu sử dụng bản quyền của họ.</p>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-darkText text-white py-12 px-6 text-center text-xs border-t border-brand-border mt-12">
+        <p class="text-brand-mutedText">© 2026 Suter-Stock. Editorial & Publications Office.</p>
+    </footer>
+</body>
+</html>
